@@ -58,7 +58,7 @@
     #companySearch:focus,textarea:focus{border-color:#90b9d0;box-shadow:0 0 0 3px rgba(31,95,139,.08)}
     .search-results{position:absolute;top:54px;left:0;right:0;max-height:260px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 45px rgba(22,74,109,.14);z-index:10}
     .search-item{padding:12px 14px;border-bottom:1px solid #edf1ef;cursor:pointer}.search-item:last-child{border-bottom:0}.search-item:hover{background:var(--soft)}.search-item strong{display:block;font-size:13px}.search-item span{display:block;margin-top:2px;font-size:11px;color:var(--muted)}
-    .company-confirm{margin-top:12px;padding:13px 15px;border-radius:13px;background:var(--soft-blue);border:1px solid #d9e8f0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.company-confirm span{font-size:12px;color:var(--muted)}.company-confirm strong{font-size:13px}.company-confirm .text-btn{margin-left:auto}.company-status{font-size:11px!important;color:#946200!important;background:#fff4d6;padding:4px 7px;border-radius:7px}
+    .company-confirm{margin-top:12px;padding:13px 15px;border-radius:13px;background:var(--soft-blue);border:1px solid #d9e8f0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.company-confirm span{font-size:12px;color:var(--muted)}.company-confirm strong{font-size:13px}.company-confirm .text-btn{margin-left:auto}.company-status{font-size:11px!important;color:#946200!important;background:#fff4d6;padding:4px 7px;border-radius:7px}.company-review-note{flex-basis:100%;margin:3px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
     .option-grid,.priority-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.option-btn,.priority-btn{min-height:48px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);padding:11px 13px;text-align:left}.option-btn:hover,.priority-btn:hover,.rating-btn:hover{border-color:#a8c7b4;background:#fafdfb}.option-btn.selected,.priority-btn.selected{border-color:#74a987;background:#edf7ef;box-shadow:0 0 0 2px rgba(112,186,137,.10)}
     .question-meta{font-size:11px;color:var(--blue);text-transform:uppercase;letter-spacing:.08em;font-weight:700}.rating-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
     .rating-btn{min-height:72px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);padding:9px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}.rating-btn strong{font-size:20px;color:var(--blue)}.rating-btn small{font-size:10px;color:var(--muted);text-align:center;line-height:1.25}.rating-btn.selected{border-color:#6f9fb9;background:#eef6fa;box-shadow:0 0 0 2px rgba(31,95,139,.08)}
@@ -338,6 +338,7 @@
             <div id="companyConfirm" class="company-confirm hidden">
               <span id="confirmCompany"></span><strong id="selectedCompanyName"></strong><span id="companyStatus" class="company-status"></span>
               <button type="button" id="changeCompany" class="text-btn"></button>
+              <p id="companyReviewNote" class="company-review-note hidden" aria-live="polite"></p>
             </div>
             <div class="field-block"><label class="label" id="roleLabel"></label><div id="roleGrid" class="option-grid"></div></div>
           </div>
@@ -731,8 +732,8 @@
     }
     function renderCompanyState(){
       const selected=state.selectedCustomer;
-      if(selected){$("#companySearch").classList.add("hidden");$("#companyHint").classList.add("hidden");$("#companyConfirm").classList.remove("hidden");$("#selectedCompanyName").textContent=selected.customerName;$("#companyStatus").textContent=selected.isNew?(state.lang==="vi"?"Tên mới · Chờ Admin xác nhận":"New name · Pending Admin review"):"";$("#companyStatus").classList.toggle("hidden",!selected.isNew);}
-      else{$("#companySearch").classList.remove("hidden");$("#companyHint").classList.remove("hidden");$("#companyConfirm").classList.add("hidden");$("#selectedCompanyName").textContent="";$("#companyStatus").textContent="";}
+      if(selected){$("#companySearch").classList.add("hidden");$("#companyHint").classList.add("hidden");$("#companyConfirm").classList.remove("hidden");$("#selectedCompanyName").textContent=selected.customerName;$("#companyStatus").textContent=selected.isNew?(state.lang==="vi"?"Tên mới":"New company"):"";$("#companyStatus").classList.toggle("hidden",!selected.isNew);const note=$("#companyReviewNote");note.textContent=selected.isNew?(state.lang==="vi"?"Anh Chị vui lòng kiểm tra lại đúng tên Công ty của mình. Nếu đúng vui lòng bỏ qua nhãn dán này.":"Please check that your company name is correct. If it is, you may ignore this label."):"";note.classList.toggle("hidden",!selected.isNew);}
+      else{$("#companySearch").classList.remove("hidden");$("#companyHint").classList.remove("hidden");$("#companyConfirm").classList.add("hidden");$("#selectedCompanyName").textContent="";$("#companyStatus").textContent="";$("#companyReviewNote").textContent="";$("#companyReviewNote").classList.add("hidden");}
     }
     function renderSurvey(){
       renderStaticText();renderRoles();renderQuestions();renderOverall();renderPriorities();renderCompanyState();
@@ -883,7 +884,7 @@
       const matches=state.customers.filter(c=>companyNorm(c.customerName).includes(value)||companyNorm(c.shortName).includes(value)).slice(0,8);
       const exact=state.customers.find(c=>companyNorm(c.customerName)===value||companyNorm(c.shortName)===value);
       let html=matches.map(c=>`<button type="button" class="search-item" role="option" data-id="${escapeAttr(c.customerId)}"><strong>${escapeHtml(c.customerName)}</strong>${c.shortName?`<span>${escapeHtml(c.shortName)}</span>`:""}</button>`).join("");
-      html+=`<button type="button" class="search-item" role="option" data-custom="true"><strong>${state.lang==="vi"?"Dùng tên đã nhập":"Use entered company name"}: ${escapeHtml(raw)}</strong><span>${state.lang==="vi"?"Tên mới sẽ chờ Admin xác nhận":"New company name will be reviewed by Admin"}</span></button>`;
+      html+=`<button type="button" class="search-item" role="option" data-custom="true"><strong>${state.lang==="vi"?"Dùng tên đã nhập":"Use entered company name"}: ${escapeHtml(raw)}</strong><span>${state.lang==="vi"?"Tiếp tục khảo sát bằng tên công ty này":"Continue the survey with this company name"}</span></button>`;
       box.innerHTML=html;box.classList.remove("hidden");input.setAttribute("aria-expanded","true");
       $$('[data-id]',box).forEach(item=>item.addEventListener("click",()=>{const customer=state.customers.find(c=>c.customerId===item.dataset.id);if(customer)selectMasterCompany(customer);}));
       const custom=box.querySelector('[data-custom]');if(custom)custom.addEventListener("click",()=>selectNewCompany(raw));
