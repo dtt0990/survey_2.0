@@ -1,5 +1,5 @@
 /*
- * THT Customer Survey 2.0 — Experience UX v12
+ * THT Customer Survey 2.0 — Experience UX v12.1 — dashboard visibility and contrast fix
  * Additive visual layer for desktop + mobile.
  * Does not change survey data, scoring, API calls, authentication or permissions.
  * Load AFTER mobile-ux-v11.css.
@@ -163,55 +163,55 @@
     display: block;
   }
 
-  #dashboardContent .dash-panel[data-dash-panel="overview"] {
+  #dashboardContent .dash-panel.active[data-dash-panel="overview"] {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
   }
 
-  #dashboardContent .dash-panel[data-dash-panel="overview"] > .dash-grid {
+  #dashboardContent .dash-panel.active[data-dash-panel="overview"] > .dash-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
     gap: 18px;
     margin: 0;
   }
 
-  #dashboardContent .dash-panel[data-dash-panel="overview"] > .dash-card {
+  #dashboardContent .dash-panel.active[data-dash-panel="overview"] > .dash-card {
     margin: 0;
   }
 
-  #dashboardContent .dash-panel[data-dash-panel="analysis"] {
+  #dashboardContent .dash-panel.active[data-dash-panel="analysis"] {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
   }
 
-  #dashboardContent .dash-panel[data-dash-panel="analysis"] > .dash-card,
-  #dashboardContent .dash-panel[data-dash-panel="customers"] > .dash-card,
-  #dashboardContent .dash-panel[data-dash-panel="issues"] > .dash-card {
+  #dashboardContent .dash-panel.active[data-dash-panel="analysis"] > .dash-card,
+  #dashboardContent .dash-panel.active[data-dash-panel="customers"] > .dash-card,
+  #dashboardContent .dash-panel.active[data-dash-panel="issues"] > .dash-card {
     margin: 0 !important;
   }
 
-  #dashboardContent .dash-panel[data-dash-panel="analysis"] > .dash-grid {
+  #dashboardContent .dash-panel.active[data-dash-panel="analysis"] > .dash-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 18px;
     margin: 0 !important;
   }
 
-  #dashboardContent .dash-panel[data-dash-panel="issues"] {
+  #dashboardContent .dash-panel.active[data-dash-panel="issues"] {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 18px;
   }
 
-  #dashboardContent .dash-panel[data-dash-panel="historical"],
-  #dashboardContent .dash-panel[data-dash-panel="comparison"] {
+  #dashboardContent .dash-panel.active[data-dash-panel="historical"],
+  #dashboardContent .dash-panel.active[data-dash-panel="comparison"] {
     display: block;
   }
 
-  #dashboardContent .dash-panel[data-dash-panel="historical"] > *,
-  #dashboardContent .dash-panel[data-dash-panel="comparison"] > * {
+  #dashboardContent .dash-panel.active[data-dash-panel="historical"] > *,
+  #dashboardContent .dash-panel.active[data-dash-panel="comparison"] > * {
     margin-bottom: 18px;
   }
 
@@ -378,6 +378,98 @@
   }
 }
 
+
+/* ---------- v12.1 contrast and dashboard panel visibility correction ---------- */
+@media (min-width: 701px) {
+  #adminView.dashboard,
+  #workflowView.dashboard {
+    color: #eaf1fb;
+  }
+
+  #adminView .dash-top h1,
+  #workflowView .dash-top h1 {
+    color: #ffffff;
+  }
+
+  #adminView .dash-top .section-kicker,
+  #workflowView .dash-top .section-kicker {
+    color: #8fe0d3;
+  }
+
+  #adminView .dash-tabs .dash-tab:not(.active),
+  #workflowView .dash-tabs .dash-tab:not(.active) {
+    color: #d4e1f1;
+  }
+
+  #adminView .dash-card,
+  #workflowView #wfPanel .wf-card {
+    color: #e6edf8;
+  }
+
+  #adminView .dash-card h3,
+  #workflowView #wfPanel .wf-card h3,
+  #workflowView #wfPanel .wf-card h4 {
+    color: #ffffff;
+  }
+
+  #adminView .dash-card .sub,
+  #adminView .dash-card .bar-label,
+  #adminView .dash-card .bar-value,
+  #workflowView #wfPanel .wf-card .sub,
+  #workflowView #wfPanel .wf-card .wf-muted,
+  #workflowView #wfPanel .wf-card label,
+  #workflowView #wfPanel .wf-card p {
+    color: #c3d2e5;
+  }
+
+  #adminView .dash-card .feedback-item {
+    color: #e8f0fa;
+  }
+
+  #adminView .dash-card .feedback-item p {
+    color: #d8e5f3;
+  }
+
+  /* Tables remain light surfaces, so retain dark readable table text. */
+  #adminView .table-wrap,
+  #workflowView #wfPanel .wf-table-wrap {
+    background: #ffffff;
+  }
+
+  #adminView .data-table,
+  #workflowView #wfPanel .wf-table {
+    color: #26354d;
+    background: #ffffff;
+  }
+
+  #adminView .data-table th,
+  #workflowView #wfPanel .wf-table th {
+    color: #174b55;
+    background: #e1f3ef;
+  }
+
+  #adminView .data-table td,
+  #workflowView #wfPanel .wf-table td {
+    color: #26354d;
+    background: #ffffff;
+  }
+
+  #adminView .data-table tr:nth-child(even) td,
+  #workflowView #wfPanel .wf-table tr:nth-child(even) td {
+    background: #f7fafc;
+  }
+
+  #adminView .dash-card input,
+  #adminView .dash-card select,
+  #adminView .dash-card textarea,
+  #workflowView #wfPanel .wf-card input:not([type="checkbox"]),
+  #workflowView #wfPanel .wf-card select,
+  #workflowView #wfPanel .wf-card textarea {
+    color: #26354d;
+    background-color: #ffffff;
+  }
+}
+
 /* ---------- Mid-size screens: avoid cramped KPI and toolbar layouts ---------- */
 @media (min-width: 701px) and (max-width: 1120px) {
   #adminView .kpi-grid {
@@ -399,8 +491,8 @@
     min-width: 0;
   }
 
-  #dashboardContent .dash-panel[data-dash-panel="overview"] > .dash-grid,
-  #dashboardContent .dash-panel[data-dash-panel="analysis"] > .dash-grid {
+  #dashboardContent .dash-panel.active[data-dash-panel="overview"] > .dash-grid,
+  #dashboardContent .dash-panel.active[data-dash-panel="analysis"] > .dash-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
