@@ -252,7 +252,167 @@
     #wfAlerts{padding:12px;margin-bottom:12px;border-radius:9px;background:#f1f8f0;color:#25604b}
     @media(max-width:620px){.wf-dialog{padding:18px}.wf-table{font-size:12px}.wf-table th,.wf-table td{padding:7px}.wf-grid{grid-template-columns:1fr 1fr}}
 
-  </style>
+  
+
+/* THTTEX visual refresh v10 — editorial light survey + premium dark admin */
+:root{
+  --blue:#1b2058;--blue-dark:#111740;--green:#dff5ef;--green2:#43bea4;
+  --ink:#182344;--muted:#66718b;--line:#dce5f0;--soft:#f3f6fb;--soft-blue:#edf4fb;
+  --white:#fff;--danger:#a74444;--warn:#a26a14;--shadow:0 24px 70px rgba(20,30,82,.12);
+  --tht-navy:#1b2058;--tht-cyan:#48c7c1;--tht-teal:#45c4a6;--tht-green:#64c68d
+}
+html{scroll-padding-top:18px}
+body{color:var(--ink);background:radial-gradient(ellipse at 12% 5%,rgba(72,199,193,.10),transparent 30%),linear-gradient(180deg,#f4f7fb 0%,#edf2f8 100%)}
+.page-shell{max-width:1440px;margin:18px auto;border:1px solid rgba(255,255,255,.7);border-radius:26px;box-shadow:0 28px 90px rgba(18,27,76,.14)}
+.topbar{position:relative;z-index:5;background:linear-gradient(105deg,#151a4b 0%,#20265f 65%,#17234e 100%);border-bottom:1px solid rgba(111,220,208,.22);color:#fff}
+.brand strong{color:#fff}.brand span{color:#c8d5eb}
+.brand-logo{background:rgba(255,255,255,.96);padding:3px;box-shadow:0 6px 20px rgba(0,0,0,.16)}
+.lang-switch{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.16)}
+.lang-btn{color:#dbe6f6}.lang-btn.active{background:linear-gradient(135deg,#39b99f,#4c9fc2);color:#092047;box-shadow:0 4px 14px rgba(53,194,171,.22)}
+.topbar .btn.secondary{color:#f2f7ff;background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.22);backdrop-filter:blur(12px)}
+.home{position:relative;isolation:isolate;overflow:hidden;padding:clamp(38px,6vw,78px) clamp(22px,5vw,68px);color:#fff;background:radial-gradient(ellipse at 82% 10%,rgba(59,199,187,.19),transparent 36%),linear-gradient(125deg,#151a4b 0%,#20265f 55%,#10183f 100%)}
+.home:before,.hero:before,.dashboard:before{content:"";position:absolute;inset:-22%;z-index:-1;pointer-events:none;opacity:.34;background:repeating-linear-gradient(116deg,transparent 0 17px,rgba(65,205,190,.23) 18px,transparent 19px 29px),repeating-linear-gradient(18deg,transparent 0 25px,rgba(70,143,199,.16) 26px,transparent 27px 39px);mask-image:radial-gradient(ellipse at 62% 42%,#000 0%,rgba(0,0,0,.72) 35%,transparent 72%);transform:rotate(-7deg)}
+.home:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 20% 90%,rgba(49,185,154,.12),transparent 30%)}
+.home-intro{max-width:820px;margin-bottom:34px;position:relative;z-index:1}
+.home .eyebrow,.hero .eyebrow,.dashboard .section-kicker{color:#66d6c1}
+.home h1{color:#fff;font-size:clamp(34px,4.2vw,56px);letter-spacing:-.035em;line-height:1.08}
+.home-intro p{color:#d5deef;font-size:16px;max-width:690px}
+.choice-grid{position:relative;z-index:1}
+.choice-card{min-height:230px;border-radius:24px;padding:clamp(22px,3vw,34px);background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.055));border:1px solid rgba(130,224,214,.30);box-shadow:0 20px 54px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.18);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:#fff}
+.choice-label{color:#6cddc7}.choice-card h2{color:#fff;font-size:clamp(24px,3vw,32px)}.choice-card p{color:#d6e0f1}
+.choice-card .btn.primary{background:linear-gradient(110deg,#42c2a4,#50b8c7);color:#10204b;box-shadow:0 10px 28px rgba(57,193,166,.23)}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(120deg,#151a4b 0%,#20265f 58%,#10183f 100%);color:#fff}
+.hero-copy{position:relative;z-index:1}.hero h1{color:#fff;font-size:clamp(32px,4vw,50px);letter-spacing:-.035em}
+.hero p{color:#d5deef}.hero .values span{background:rgba(255,255,255,.10);color:#e8f8f5;border-color:rgba(87,214,195,.22);backdrop-filter:blur(10px)}
+.hero .back-home{color:#80decf;margin-bottom:16px}
+.hero-image-wrap{background:linear-gradient(135deg,#19245a,#1b5c71)}
+.hero-image{opacity:.88;filter:saturate(.82);mask-image:linear-gradient(90deg,transparent 0%,#000 18%)}
+.hero-image-wrap:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(21,26,75,.42),transparent 55%),linear-gradient(0deg,rgba(16,24,63,.18),transparent 45%);pointer-events:none}
+.survey-shell{background:linear-gradient(180deg,#f7f9fc 0%,#eef3f8 100%);padding:clamp(24px,4vw,48px) clamp(16px,4.2vw,58px) 56px}
+.survey-progress-sticky{position:relative;z-index:2;margin:0 0 22px;padding:18px 22px 16px;border:1px solid rgba(205,218,235,.8);border-radius:20px;background:rgba(255,255,255,.78);box-shadow:0 12px 34px rgba(23,36,86,.06);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.survey-head h2{color:var(--tht-navy)}.progress-copy{font-weight:700;color:#4b5c7d}
+.progress-track{height:8px;background:#e3eaf3}.progress-bar{background:linear-gradient(90deg,#252b70,#45bfa6,#67c78f);box-shadow:0 0 18px rgba(65,194,166,.28)}
+.card,.question-card{background:rgba(255,255,255,.88);border:1px solid rgba(207,220,237,.88);border-radius:22px;box-shadow:0 14px 38px rgba(23,36,86,.065);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.label{color:#29365e;font-weight:700}
+.search-wrap input,.respondent-fields input,.customer-search,#finalComment{background:rgba(255,255,255,.94);border:1px solid #d7e1ef;border-radius:13px;color:#1b2548;min-height:48px;padding:12px 14px;outline:none;transition:border-color .18s,box-shadow .18s}
+.search-wrap input:focus,.respondent-fields input:focus,.customer-search:focus,#finalComment:focus{border-color:#45bfa6;box-shadow:0 0 0 4px rgba(69,191,166,.14)}
+.respondent-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin:22px 0 20px;padding:18px;border:1px solid rgba(205,220,237,.85);border-radius:18px;background:linear-gradient(135deg,rgba(239,246,251,.88),rgba(255,255,255,.76))}
+.respondent-fields .field-block{margin:0}.respondent-fields .label{display:block;margin-bottom:7px}.respondent-fields input{width:100%}
+.respondent-privacy{grid-column:1/-1;margin:0;color:#66738e;font-size:12px;line-height:1.5}
+.company-confirm{background:rgba(235,244,251,.92);border-color:#d5e5f1;border-radius:14px}
+.company-review-note{color:#586985}
+.option-btn{border-radius:14px;border-color:#d8e2ef;background:rgba(255,255,255,.88);transition:transform .16s,border-color .16s,box-shadow .16s}
+.option-btn:hover{transform:translateY(-1px);border-color:#64c9b0}
+.option-btn.selected{background:linear-gradient(135deg,#eaf8f4,#edf5fb);border-color:#4bbfa7;box-shadow:0 0 0 2px rgba(69,191,166,.12)}
+.likert-option{border-radius:16px;border-color:#dce5f0;background:rgba(255,255,255,.88);transition:border-color .16s,box-shadow .16s,transform .16s}
+.likert-option:hover{border-color:#70cbb6;transform:translateY(-1px)}
+.likert-option.selected{border-color:#39b99f;background:linear-gradient(105deg,#eaf8f4,#eef5fb);box-shadow:0 0 0 2px rgba(57,185,159,.14),0 8px 20px rgba(31,71,104,.06)}
+.likert-num{background:#edf2fa;color:#1b245b;border-radius:11px}
+.likert-option.selected .likert-num{background:linear-gradient(135deg,#3cb99d,#55b8c8);color:#10204b}
+.btn{border-radius:14px;transition:transform .16s,box-shadow .16s,background .16s}
+.btn.primary{background:linear-gradient(110deg,#1c235e,#244b79);box-shadow:0 9px 24px rgba(27,32,88,.17)}
+.btn.primary:hover{background:linear-gradient(110deg,#20296c,#28648a);transform:translateY(-1px);box-shadow:0 13px 28px rgba(27,32,88,.22)}
+.btn.secondary{background:rgba(255,255,255,.78);border:1px solid #d5dfed;color:#26345c}
+.text-btn{color:#267b78}
+.mobile-actions{background:rgba(247,250,253,.94);border-top:1px solid #dce5f0;box-shadow:0 -12px 35px rgba(20,30,82,.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.mobile-actions button{border-radius:14px}
+.thank-you{background:linear-gradient(135deg,#edf8f4,#f1f6fb);border-color:#d4e8e3}
+footer{background:#111840;color:#c8d5e9;border-top:1px solid rgba(92,206,190,.2)}
+/* Super Admin and department workspaces */
+.dashboard{position:relative;isolation:isolate;overflow:hidden;min-height:72vh;padding:clamp(18px,3vw,36px);color:#eef4ff;background:radial-gradient(ellipse at 88% 4%,rgba(50,190,177,.16),transparent 34%),linear-gradient(135deg,#11163f 0%,#1a2055 56%,#10183d 100%)}
+.dashboard:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 10% 90%,rgba(56,182,153,.09),transparent 32%)}
+.dashboard>.dash-top,.dashboard>#dashboardLoading,.dashboard>#dashboardContent,.dashboard>.wf-top,.dashboard>#wfAlerts,.dashboard>#wfPanel{position:relative;z-index:1}
+.dash-top{padding:22px 24px;margin-bottom:20px;border:1px solid rgba(121,211,204,.22);border-radius:22px;background:linear-gradient(120deg,rgba(255,255,255,.09),rgba(255,255,255,.035));box-shadow:0 18px 44px rgba(0,0,0,.14);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.dash-top h1{color:#fff;font-size:clamp(24px,3vw,34px);letter-spacing:-.025em}.dash-top .back-home{color:#74d8c7}
+.dash-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.dash-actions select,.scoring-select{color:#eff5ff;background:rgba(255,255,255,.09);border:1px solid rgba(180,210,232,.25);border-radius:12px;padding:9px 11px}
+.dash-actions select option{color:#182344;background:#fff}
+.dash-actions .btn.secondary{background:rgba(255,255,255,.09);border-color:rgba(180,210,232,.25);color:#eef4ff}
+.dash-actions .btn.primary{background:linear-gradient(110deg,#36b89d,#4aa8bd);color:#102047}
+.dash-tabs{display:flex;gap:8px;flex-wrap:wrap;padding:8px;margin:0 0 18px;border:1px solid rgba(126,211,205,.18);border-radius:16px;background:rgba(255,255,255,.055);backdrop-filter:blur(14px)}
+.dash-tab{border:1px solid transparent;border-radius:11px;padding:10px 14px;background:transparent;color:#d5e1f3;font-weight:700}
+.dash-tab:hover{background:rgba(255,255,255,.08);color:#fff}
+.dash-tab.active{background:linear-gradient(110deg,rgba(59,191,164,.95),rgba(74,167,192,.95));color:#112047;box-shadow:0 7px 20px rgba(54,184,157,.16)}
+.dash-panel{color:#eef4ff}
+.dash-card,.dashboard .wf-card{border:1px solid rgba(135,198,218,.19);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.095),rgba(255,255,255,.045));color:#eef4ff;box-shadow:0 12px 34px rgba(0,0,0,.13);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.dash-card h3,.dash-panel h3,.dashboard .wf-card h3,.dashboard .wf-card h4{color:#fff}
+.dash-card .sub,.dashboard .wf-muted,.dashboard .scoring-explain{color:#c4d2e6}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.kpi-card,.kpi-item,.metric-card{border:1px solid rgba(111,208,197,.18);border-radius:18px;background:linear-gradient(145deg,rgba(255,255,255,.11),rgba(255,255,255,.045));color:#f2f6ff;box-shadow:0 14px 34px rgba(0,0,0,.12);backdrop-filter:blur(12px)}
+.kpi-card strong,.kpi-item strong,.metric-card strong{color:#fff}
+.dashboard .data-table,.dashboard .wf-table{color:#eaf1fc;border-color:rgba(170,204,222,.18)}
+.dashboard .data-table th,.dashboard .wf-table th{background:rgba(66,190,174,.13);color:#bdeee4}
+.dashboard .data-table td,.dashboard .wf-table td{border-color:rgba(170,204,222,.14);color:#e3ebf7}
+.dashboard .data-table tr:hover,.dashboard .wf-table tr:hover{background:rgba(255,255,255,.045)}
+.dashboard .table-wrap,.dashboard .wf-table-wrap{border-color:rgba(170,204,222,.16);border-radius:14px}
+.dashboard .empty,.dashboard .loading{color:#d4e0f1}
+.dashboard .scoring-explain{background:rgba(66,190,174,.10);border:1px solid rgba(92,209,190,.22);border-radius:14px}
+.dashboard .wf-card{padding:18px}
+.dashboard .wf-detail{background:rgba(7,15,48,.42);border:1px solid rgba(130,190,218,.14);border-radius:13px;color:#e5edf8}
+.dashboard .wf-tag,.dashboard .badge{background:rgba(72,199,193,.15);color:#9ee7d7;border:1px solid rgba(72,199,193,.24)}
+.dashboard .wf-link{color:#82ded0}
+.dashboard #wfPanel label{color:#dbe6f4}
+.dashboard #wfPanel input:not([type=checkbox]),.dashboard #wfPanel select,.dashboard #wfPanel textarea{background:rgba(7,15,48,.48);color:#f2f6ff;border-color:rgba(160,194,220,.24);border-radius:12px}
+.dashboard #wfPanel input::placeholder,.dashboard #wfPanel textarea::placeholder{color:#9cacc5}
+.dashboard #wfPanel select option{color:#182344;background:#fff}
+.dashboard .wf-contact-card{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:10px 0 14px;padding:12px 14px;border:1px solid rgba(86,210,190,.22);border-radius:13px;background:rgba(62,190,169,.08)}
+.dashboard .wf-contact-card span{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#91dccc;font-weight:700}
+.dashboard .wf-contact-card strong{color:#fff}.dashboard .wf-contact-card a{color:#91dccc;text-decoration:none}
+#wfLoginOverlay .wf-dialog{background:rgba(21,28,77,.97);border:1px solid rgba(105,216,199,.3);color:#f1f6ff;box-shadow:0 28px 90px rgba(0,0,0,.4);backdrop-filter:blur(22px)}
+#wfLoginOverlay .wf-dialog h2,#wfLoginOverlay .wf-dialog label{color:#fff}
+#wfLoginOverlay .wf-dialog p{color:#c7d6eb}
+#wfLoginOverlay .wf-dialog input,#wfLoginOverlay .wf-dialog select{background:rgba(255,255,255,.09);color:#fff;border-color:rgba(170,205,225,.25)}
+#wfLoginOverlay .wf-dialog option{color:#182344;background:#fff}
+.wf-contact-card{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:10px 0 14px;padding:12px 14px;border:1px solid #b9e6dc;border-radius:13px;background:#effaf6}
+.wf-contact-card span{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#287f74;font-weight:700}
+.wf-contact-card a{color:#246d82;text-decoration:none}
+.respondent-fields input:focus-visible,.btn:focus-visible,.option-btn:focus-visible,.likert-option:focus-visible{outline:3px solid rgba(72,199,193,.42);outline-offset:2px}
+@media(max-width:820px){
+  .page-shell{margin:0;border-radius:0}
+  .topbar{padding:13px 17px}
+  .home{padding:38px 22px 44px}
+  .hero{grid-template-columns:1fr}
+  .hero-copy{padding:34px 22px}
+  .hero-image-wrap{min-height:220px}
+  .survey-shell{padding:24px 16px 46px}
+  .dash-top{align-items:flex-start;flex-direction:column}
+  .dash-actions{width:100%}
+}
+@media(max-width:700px){
+  .respondent-fields{grid-template-columns:1fr;padding:15px}
+  .respondent-privacy{grid-column:auto}
+  .hero-image-wrap{display:none}
+  .hero-copy{padding:28px 19px 30px}
+  .hero h1{font-size:31px}
+  .survey-progress-sticky{padding:14px 15px;border-radius:16px}
+  .survey-head h2{font-size:21px}
+  .card,.question-card{border-radius:18px;padding:18px}
+  .home h1{font-size:34px}
+  .choice-card{min-height:205px;padding:22px}
+  .dashboard{padding:14px 10px}
+  .dash-top{padding:18px 15px;border-radius:17px}
+  .dash-actions{display:grid;grid-template-columns:1fr 1fr}
+  .dash-actions>*{min-width:0}
+  .dash-actions .btn{width:100%;padding:0 10px}
+  .scoring-select{grid-column:1/-1}
+  .dash-tabs{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
+  .dash-tab{flex:0 0 auto;padding:10px 12px}
+  .dash-grid{grid-template-columns:1fr!important}
+  .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wf-grid{grid-template-columns:1fr}
+  .dashboard .wf-row{align-items:flex-start}
+  .dashboard .wf-action-row{display:grid;grid-template-columns:1fr}
+  .dashboard .wf-action-row .btn{width:100%}
+  .dashboard .wf-table-wrap,.dashboard .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .dashboard table{min-width:680px}
+  .mobile-actions{position:sticky;bottom:0;z-index:10;display:flex;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+  .mobile-actions button{flex:1;min-height:48px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+
+</style>
 </head>
 <body>
   <main class="page-shell">
@@ -339,6 +499,17 @@
               <span id="confirmCompany"></span><strong id="selectedCompanyName"></strong><span id="companyStatus" class="company-status"></span>
               <button type="button" id="changeCompany" class="text-btn"></button>
               <p id="companyReviewNote" class="company-review-note hidden" aria-live="polite"></p>
+            </div>
+            <div class="respondent-fields" aria-label="Thông tin người khảo sát">
+              <div class="field-block">
+                <label class="label" id="respondentNameLabel" for="respondentName">Tên người khảo sát *</label>
+                <input id="respondentName" name="respondentName" type="text" maxlength="120" autocomplete="name" required>
+              </div>
+              <div class="field-block">
+                <label class="label" id="respondentEmailLabel" for="respondentEmail">Email *</label>
+                <input id="respondentEmail" name="respondentEmail" type="email" maxlength="254" autocomplete="email" inputmode="email" required>
+              </div>
+              <p class="respondent-privacy" id="respondentPrivacyNote">Tên và email được lưu cùng phản hồi, chỉ Super Admin xem trong hồ sơ chi tiết.</p>
             </div>
             <div class="field-block"><label class="label" id="roleLabel"></label><div id="roleGrid" class="option-grid"></div></div>
           </div>
@@ -518,7 +689,7 @@
 
 
     const state = {
-      lang:"vi",step:1,customers:[],selectedCustomer:null,role:null,scores:{},lowScoreComments:{},clarifications:{},overall:null,priorities:[],
+      lang:"vi",step:1,customers:[],selectedCustomer:null,respondentName:"",respondentEmail:"",role:null,scores:{},lowScoreComments:{},clarifications:{},overall:null,priorities:[],
       adminPin:sessionStorage.getItem("tht_admin_pin") || "",dashboard:null, scoringMethod:"legacy", draftRestored:false, surveySent:false, submitting:false, configLoaded:false
     };
 
@@ -569,6 +740,14 @@
       $("#companySearch").placeholder=t("companyPlaceholder");
       $("#finalComment").placeholder=t("finalPlaceholder");
       $("#changeCompany").textContent=t("change");
+      const vi=state.lang==="vi";
+      $("#respondentNameLabel").textContent=vi?"Tên người khảo sát *":"Respondent name *";
+      $("#respondentEmailLabel").textContent=vi?"Email *":"Email *";
+      $("#respondentName").placeholder=vi?"Nhập họ và tên người thực hiện khảo sát":"Enter the respondent's full name";
+      $("#respondentEmail").placeholder=vi?"Nhập địa chỉ email":"Enter email address";
+      $("#respondentPrivacyNote").textContent=vi
+        ?"Thông tin này được lưu cùng phản hồi và chỉ Super Admin có quyền xem trong hồ sơ chi tiết."
+        :"This information is stored with your response and is visible only to the Super Admin in response details.";
       document.documentElement.lang=state.lang;
       renderHomeText();
     }
@@ -581,7 +760,8 @@
       if(state.surveySent || state.submitting) return;
       try{
         localStorage.setItem(DRAFT_KEY,JSON.stringify({savedAt:Date.now(),data:{
-          lang:state.lang,step:state.step,selectedCustomer:state.selectedCustomer,role:state.role,
+          lang:state.lang,step:state.step,selectedCustomer:state.selectedCustomer,respondentName:$("#respondentName").value,
+          respondentEmail:$("#respondentEmail").value,role:state.role,
           scores:state.scores,lowScoreComments:state.lowScoreComments,clarifications:state.clarifications,overall:state.overall,
           priorities:state.priorities,finalComment:$("#finalComment").value
         }}));
@@ -603,7 +783,11 @@
         state.clarifications=d.clarifications||{};
         state.overall=d.overall>=1&&d.overall<=5?Number(d.overall):null;
         state.priorities=(d.priorities||[]).filter(p=>PRIORITY_CODES.includes(p)).slice(0,3);
+        state.respondentName=String(d.respondentName||"");
+        state.respondentEmail=String(d.respondentEmail||"");
         state.draftRestored=true;
+        $("#respondentName").value=state.respondentName;
+        $("#respondentEmail").value=state.respondentEmail;
         $("#finalComment").value=String(d.finalComment||"");
       }catch(err){console.warn("Could not restore survey draft",err);localStorage.removeItem(DRAFT_KEY)}
     }
@@ -615,8 +799,8 @@
     }
     function resetSurvey(){
       state.step=1;state.selectedCustomer=null;state.role=null;state.scores={};state.lowScoreComments={};state.clarifications={};
-      state.overall=null;state.priorities=[];state.draftRestored=false;state.surveySent=false;state.submitting=false;
-      $("#companySearch").value="";$("#finalComment").value="";
+      state.overall=null;state.priorities=[];state.respondentName="";state.respondentEmail="";state.draftRestored=false;state.surveySent=false;state.submitting=false;
+      $("#companySearch").value="";$("#respondentName").value="";$("#respondentEmail").value="";$("#finalComment").value="";
       $("#thankYou").classList.add("hidden");$(".survey-progress-sticky").classList.remove("hidden");
       localStorage.removeItem(DRAFT_KEY);clearStatus();renderSurvey();updateDraftBanner();
     }
@@ -778,6 +962,20 @@
       if(!state.configLoaded)return fail(vi?"Chưa tải được cấu hình câu hỏi từ backend. Vui lòng thử lại.":"Survey configuration is not loaded. Please try again.");
       if(step===1){
         if(!state.selectedCustomer || !String(state.selectedCustomer.customerName||"").trim())return fail(vi?"Vui lòng nhập tên công ty.":"Please enter your company name.");
+        const respondentName=$("#respondentName").value.trim();
+        const respondentEmail=$("#respondentEmail").value.trim();
+        if(!respondentName){
+          $("#respondentName").focus();
+          return fail(vi?"Vui lòng nhập họ và tên người thực hiện khảo sát.":"Please enter the respondent's full name.");
+        }
+        if(respondentName.length>120){
+          $("#respondentName").focus();
+          return fail(vi?"Tên người khảo sát không được vượt quá 120 ký tự.":"Respondent name must be 120 characters or fewer.");
+        }
+        if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(respondentEmail)||respondentEmail.length>254){
+          $("#respondentEmail").focus();
+          return fail(vi?"Vui lòng nhập địa chỉ email hợp lệ.":"Please enter a valid email address.");
+        }
         if(!state.role)return fail(vi?"Vui lòng chọn bộ phận / vai trò.":"Please select your department / role.");
       }
       if(QUESTION_GROUPS[step]){
@@ -902,7 +1100,7 @@
       btn.disabled=true;btn.textContent=state.lang==="vi"?"Đang gửi...":"Submitting...";
       $("#mobileNextBtn").disabled=true;$("#mobileNextBtn").textContent=state.lang==="vi"?"Đang gửi...":"Submitting...";
       clearStatus();
-      const payload={action:"submitSurvey",customerId:state.selectedCustomer.isNew?"":state.selectedCustomer.customerId,customerName:state.selectedCustomer.customerName,role:t("role_"+state.role),language:state.lang.toUpperCase(),scores:state.scores,lowScoreComments:state.lowScoreComments,clarifications:state.clarifications,overall:state.overall,priorities:state.priorities.map(code=>t("priority_"+code)),improvementComment:$("#finalComment").value.trim()};
+      const payload={action:"submitSurvey",customerId:state.selectedCustomer.isNew?"":state.selectedCustomer.customerId,customerName:state.selectedCustomer.customerName,respondentName:$("#respondentName").value.trim(),respondentEmail:$("#respondentEmail").value.trim(),role:t("role_"+state.role),language:state.lang.toUpperCase(),scores:state.scores,lowScoreComments:state.lowScoreComments,clarifications:state.clarifications,overall:state.overall,priorities:state.priorities.map(code=>t("priority_"+code)),improvementComment:$("#finalComment").value.trim()};
       try{
         const res=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
         const json=await res.json();if(!json.success)throw new Error(json.message||"Submit failed");
@@ -1208,6 +1406,8 @@
       $("#dashboardCustomerSearch").addEventListener("input",e=>renderCustomers(e.target.value));
       $("#legacyCustomerSearch").addEventListener("input",e=>renderLegacyCustomers(e.target.value));
 
+      $("#respondentName").addEventListener("input",e=>{state.respondentName=e.target.value;saveDraft();});
+      $("#respondentEmail").addEventListener("input",e=>{state.respondentEmail=e.target.value;saveDraft();});
       $("#companySearch").addEventListener("input",e=>searchCustomers(e.target.value));
       $("#companySearch").addEventListener("focus",e=>{if(state.customers.length)searchCustomers(e.target.value)});
       $("#companySearch").addEventListener("keydown",e=>{
@@ -1285,8 +1485,17 @@ function wfRenderInsights(d){const items=d.insights||[];const pending=items.filt
   return `<div class="wf-row"><div><h3>Phân tích theo khách hàng</h3><p class="wf-muted">Quy tắc phát hiện rủi ro. Super Admin duyệt trước khi tạo Issue.</p></div><span class="wf-tag">${pending.length} đề xuất chưa xử lý</span></div>
    <div class="wf-toolbar"><label>Kỳ khảo sát <select id="wfRoundSelect"><option value="2026_R2">2026 Lần 2</option><option value="__ALL__">Tất cả kỳ mới</option></select></label><input type="search" id="wfSearchInsight" placeholder="Tìm khách hàng, mã quy tắc hoặc nội dung..."></div>
    <div id="wfInsightRows">${wfInsightRows(pending)}</div>`;}
+function wfRespondentName(x){return String(x?.respondentName||x?.Respondent_Name||x?.respondent_name||'').trim();}
+function wfRespondentEmail(x){return String(x?.respondentEmail||x?.Respondent_Email||x?.respondent_email||'').trim();}
+function wfRespondentBlock(x){
+  if(WF_STATE.role!=='superadmin')return '';
+  const name=wfRespondentName(x),email=wfRespondentEmail(x);
+  if(!name&&!email)return '';
+  return `<div class="wf-contact-card"><span>Người khảo sát</span><strong>${wfSafe(name||'—')}</strong>${email?`<a href="mailto:${wfSafe(email)}">${wfSafe(email)}</a>`:''}</div>`;
+}
 function wfInsightRows(items){return items.length?items.map(i=>`<article class="wf-card" data-search="${wfSafe([i.customerName,i.ruleId,i.evidence].join(' ').toLowerCase())}">
   <div class="wf-row"><div><strong>${wfSafe(i.customerName)}</strong><div class="wf-muted">${wfSafe(i.ruleId)} · ${wfSafe(i.code)} · ${wfSafe(i.responseId)}</div></div><span class="wf-tag">${wfSafe(i.priority)} · ${wfSafe(i.status)} · ${wfSafe(i.score)}/5</span></div>
+  ${wfRespondentBlock(i)}
   <p>${wfSafe(i.text)}</p><div class="wf-detail"><strong>Phản hồi gốc / căn cứ</strong>\n${wfSafe(i.evidence||'Chưa có nội dung cụ thể')}</div>
   <details><summary>Hồ sơ và hướng kiểm tra</summary><p><b>Cần xác minh:</b> ${wfSafe(i.verification)}</p><p><b>Hồ sơ:</b> ${wfSafe(i.evidenceRequired)}</p><p><b>Đề xuất:</b> ${wfSafe(i.action)}</p><p><b>Có thể phối hợp:</b> ${wfSafe([i.owner,i.collaborators].filter(Boolean).join('; '))}</p></details>
   <div class="wf-action-row">${i.status!=='Insufficient Information'?wfButton('Tạo Issue','issue-new',i.id,'primary'):''}${wfButton('Đã xem xét','insight-reviewed',i.id)}${wfButton('Không cần hành động','insight-dismiss',i.id)}<label class="wf-check"><input type="checkbox" class="wf-candidate" value="${wfSafe(i.id)}"> Chọn để gộp</label></div></article>`).join('')+`<div class="wf-card">${wfButton('Gộp đề xuất đã chọn thành một Issue','merge-candidates','','primary')}<p class="wf-muted">Chỉ gộp các phản hồi thuộc cùng một khách hàng. Super Admin quyết định nội dung Issue.</p></div>`:'<div class="wf-card">Chưa có đề xuất cần xem xét trong kỳ đang chọn.</div>';}
@@ -1307,7 +1516,7 @@ function wfStatCards(c){return `<div class="wf-grid">${[['total','Issue đang qu
 function wfRenderIssues(d){const issues=d.issues||[];
   return `<div class="wf-row"><div><h3>${WF_STATE.role==='superadmin'?'Issues & Actions':'Nhiệm vụ được giao'}</h3><p class="wf-muted">Mỗi Issue chỉ giao một bộ phận. Giải trình, tài liệu và duyệt đều lưu lịch sử.</p></div></div>${wfStatCards(d.counts)}
   <div class="wf-toolbar"><select id="wfIssueStatus"><option value="">Tất cả trạng thái</option>${['New','Assigned','Awaiting Response','Pending Approval','Revision Required','In Progress','Pending Verification','Closed'].map(x=>`<option>${x}</option>`).join('')}</select><input type="search" id="wfSearchIssues" placeholder="Tìm mã Issue, khách hàng..."></div><div id="wfIssueRows">${wfIssueRows(issues,d)}</div>`;}
-function wfIssueRows(issues,d){return issues.length?issues.map(i=>`<article class="wf-card" data-status="${wfSafe(i.status)}" data-search="${wfSafe([i.issueId,i.customerName,i.dimension].join(' ').toLowerCase())}"><div class="wf-row"><div><strong>${wfSafe(i.issueId)}</strong><p class="wf-muted">${wfSafe(i.customerName)} · ${wfSafe(i.dimension)} · ${wfSafe(i.score)}/5</p></div><span class="wf-tag">${wfSafe(i.status)}${i.isOverdue?' · QUÁ HẠN':''}</span></div><div class="wf-detail">${wfSafe(i.feedback)}</div><p class="wf-muted">Bộ phận: ${wfSafe(i.owner||'Chưa giao')} · Hạn giải trình: ${wfDate(i.responseDue)} · Hạn khắc phục: ${wfDate(i.completionDue)}</p><div class="wf-action-row">${wfButton('Mở hồ sơ','open-issue',i.issueId,'primary')}</div></article>`).join(''):'<div class="wf-card">Chưa có nhiệm vụ trong phạm vi này.</div>';}
+function wfIssueRows(issues,d){return issues.length?issues.map(i=>`<article class="wf-card" data-status="${wfSafe(i.status)}" data-search="${wfSafe([i.issueId,i.customerName,i.dimension].join(' ').toLowerCase())}"><div class="wf-row"><div><strong>${wfSafe(i.issueId)}</strong><p class="wf-muted">${wfSafe(i.customerName)} · ${wfSafe(i.dimension)} · ${wfSafe(i.score)}/5</p></div><span class="wf-tag">${wfSafe(i.status)}${i.isOverdue?' · QUÁ HẠN':''}</span></div>${wfRespondentBlock(i)}<div class="wf-detail">${wfSafe(i.feedback)}</div><p class="wf-muted">Bộ phận: ${wfSafe(i.owner||'Chưa giao')} · Hạn giải trình: ${wfDate(i.responseDue)} · Hạn khắc phục: ${wfDate(i.completionDue)}</p><div class="wf-action-row">${wfButton('Mở hồ sơ','open-issue',i.issueId,'primary')}</div></article>`).join(''):'<div class="wf-card">Chưa có nhiệm vụ trong phạm vi này.</div>';}
 function wfRenderCustomerReviews(d){const items=d.customerReviews||[],master=d.customerMaster||[];
   if(!items.length)return `<h3>Khách hàng chờ xác nhận</h3><div class="wf-card">Không có tên công ty mới đang chờ Admin xác nhận.</div>`;
   return `<div class="wf-row"><div><h3>Khách hàng chờ xác nhận</h3><p class="wf-muted">Tên công ty mới chỉ được lưu trong dữ liệu khảo sát. Chỉ sau khi Super Admin xác nhận, hệ thống mới liên kết hoặc thêm vào Customer Master.</p></div><span class="wf-tag">${items.length} tên chờ xử lý</span></div>${items.map((x,i)=>`<article class="wf-card" data-candidate-card="${wfSafe(x.candidateId)}"><div class="wf-row"><div><strong>${wfSafe(x.rawName)}</strong><p class="wf-muted">${x.responseIds.length} phản hồi · ${wfSafe(wfDate(x.firstSubmitted))}</p></div><span class="wf-tag">Pending Admin Review</span></div><label>Tên chuẩn hóa</label><input class="wf-review-name" maxlength="200" value="${wfSafe(x.standardizedName)}"><label>Liên kết với khách hàng đã có (nếu phù hợp)</label><select class="wf-review-link"><option value="">Chọn khách hàng hiện có</option>${master.map(c=>`<option value="${wfSafe(c.customerId)}">${wfSafe(c.customerName)}${c.shortName?' · '+wfSafe(c.shortName):''}</option>`).join('')}</select><div class="wf-action-row">${wfButton('Liên kết khách hàng hiện có','customer-review-link',x.candidateId)}${wfButton('Xác nhận là khách hàng mới','customer-review-create',x.candidateId,'primary')}</div></article>`).join('')}`;
@@ -1332,7 +1541,7 @@ function wfOpenIssue(id){const issue=wfFindIssue(id);if(!issue)return;const d=WF
  if(su&&issue.status==='Pending Verification')actions+=`<h4>Xác minh kết quả</h4><label>Mức xác minh</label><select id="wfValidation"><option value="Internally Verified">Đã kiểm tra nội bộ</option><option value="Customer Confirmed">Khách hàng đã xác nhận cải thiện</option></select><label>Bằng chứng và kết quả kiểm tra</label><textarea id="wfVerifyNote"></textarea><div class="wf-action-row">${wfButton('Đóng Issue','close-issue',id,'primary')}${wfButton('Yêu cầu tiếp tục xử lý','return-verification',id)}</div>`;
  if(su&&issue.status!=='Closed'&&issue.owner)actions+=`<div class="wf-card"><strong>Nhắc việc thủ công</strong><p class="wf-muted">Tự kiểm tra người nhận và gửi từ email mặc định.</p>${wfButton('Mở email nhắc việc','reminder-email',id)}</div>`;
  if(issue.status!=='Closed'&&issue.status!=='New'&&issue.status!=='Assigned')actions+=`<h4>Tài liệu bổ sung</h4><input id="wfEvidenceFile" type="file" accept="image/jpeg,image/png,image/webp,application/pdf"><input id="wfEvidenceBy" placeholder="Tên người cập nhật tài liệu"><textarea id="wfEvidenceNote" placeholder="Ghi chú tài liệu (nếu có)"></textarea>${wfButton('Lưu tài liệu (tối đa 2MB)','upload-evidence',id)}`;
- wfFormWrap('Hồ sơ '+id,`<p><b>${wfSafe(issue.customerName)}</b> · ${wfSafe(issue.dimension)} · ${wfSafe(issue.status)}</p><div class="wf-detail">${wfSafe(issue.feedback)}</div><p class="wf-muted">Bộ phận phụ trách: ${wfSafe(issue.owner||'Chưa phân công')} | Hạn giải trình: ${wfDate(issue.responseDue)} | Hạn khắc phục: ${wfDate(issue.completionDue)}</p>${actions}
+ wfFormWrap('Hồ sơ '+id,`<p><b>${wfSafe(issue.customerName)}</b> · ${wfSafe(issue.dimension)} · ${wfSafe(issue.status)}</p>${wfRespondentBlock(issue)}<div class="wf-detail">${wfSafe(issue.feedback)}</div><p class="wf-muted">Bộ phận phụ trách: ${wfSafe(issue.owner||'Chưa phân công')} | Hạn giải trình: ${wfDate(issue.responseDue)} | Hạn khắc phục: ${wfDate(issue.completionDue)}</p>${actions}
  <h4>Lịch sử giải trình</h4>${responses.length?responses.map(r=>`<div class="wf-card"><b>${wfSafe(r.by)}</b> · ${wfDate(r.submittedAt)} · <span class="wf-tag">${wfSafe(r.approval)}</span><div class="wf-detail">Nguyên nhân: ${wfSafe(r.rootCause)}\nPhương án: ${wfSafe(r.corrective)}\nPhòng ngừa: ${wfSafe(r.preventive)}\nPhê duyệt: ${wfSafe(r.reviewNote||'Chưa có')}</div></div>`).join(''):'<p class="wf-muted">Chưa có giải trình.</p>'}
  <h4>Cập nhật tiến độ</h4>${progress.length?progress.map(r=>`<div class="wf-card">${wfSafe(r.by)} · ${wfDate(r.at)} · ${wfSafe(r.status)}<p>${wfSafe(r.text)}</p></div>`).join(''):'<p class="wf-muted">Chưa có cập nhật.</p>'}<h4>Tài liệu đã lưu</h4>${evidence.length?evidence.map(r=>`<div class="wf-row"><span>${wfSafe(r.filename)} · ${wfSafe(r.by)} · ${wfDate(r.at)}</span>${wfButton('Xem tài liệu','read-evidence',r.id)}</div>`).join(''):'<p class="wf-muted">Chưa có tài liệu.</p>'}`);
 }
