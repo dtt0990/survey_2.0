@@ -1,0 +1,612 @@
+/*
+ * THT Customer Survey 2.0 — Experience UX v12.2 — responsive contrast and layout repair
+ * Additive visual layer for desktop + mobile.
+ * Does not change survey data, scoring, API calls, authentication or permissions.
+ * Load AFTER mobile-ux-v11.css.
+ */
+
+:root {
+  --v12-navy: #171d52;
+  --v12-navy-2: #222b68;
+  --v12-cyan: #4bc8c7;
+  --v12-teal: #43bea7;
+  --v12-emerald: #65c990;
+  --v12-glass-border: rgba(151, 192, 218, .20);
+  --v12-glass-fill: rgba(255, 255, 255, .075);
+  --v12-glass-shadow: 0 18px 48px rgba(5, 12, 43, .18);
+}
+
+/* ---------- Desktop: premium workspace ---------- */
+@media (min-width: 701px) {
+  .page-shell {
+    width: min(1500px, calc(100% - 48px));
+    margin: 22px auto;
+    border: 1px solid rgba(255, 255, 255, .72);
+    border-radius: 30px;
+    box-shadow: 0 30px 100px rgba(17, 27, 76, .16);
+  }
+
+  .topbar {
+    min-height: 86px;
+    padding: 15px clamp(24px, 3vw, 42px);
+  }
+
+  #homeView.home {
+    min-height: 500px;
+    padding: clamp(54px, 6vw, 86px) clamp(34px, 6vw, 84px);
+  }
+
+  #homeView .home-intro {
+    max-width: 900px;
+  }
+
+  #homeView .choice-card {
+    min-height: 240px;
+    border-radius: 26px;
+  }
+
+  #surveyView .hero {
+    min-height: 470px;
+    grid-template-columns: minmax(0, 1.04fr) minmax(420px, .96fr);
+  }
+
+  #surveyView .hero-copy {
+    padding: clamp(48px, 5vw, 76px) clamp(34px, 5vw, 72px);
+  }
+
+  #surveyView .hero-image-wrap {
+    min-height: 470px;
+  }
+
+  #surveyView .survey-shell {
+    padding: 36px clamp(28px, 4.5vw, 68px) 64px;
+  }
+
+  #surveyView .survey-progress-sticky {
+    max-width: 1320px;
+    margin: 0 auto 24px;
+    padding: 20px 24px 18px;
+    border: 1px solid rgba(185, 207, 229, .58);
+    border-radius: 21px;
+    background: linear-gradient(135deg, rgba(255,255,255,.88), rgba(244,249,253,.76));
+    box-shadow: 0 16px 42px rgba(21, 34, 84, .075), inset 0 1px 0 rgba(255,255,255,.9);
+    backdrop-filter: blur(18px) saturate(1.18);
+    -webkit-backdrop-filter: blur(18px) saturate(1.18);
+  }
+
+  #surveyView .step {
+    max-width: 1320px;
+    margin-inline: auto;
+  }
+
+  #surveyView .card,
+  #surveyView .question-card {
+    border-radius: 22px;
+    box-shadow: 0 12px 34px rgba(24, 42, 84, .055), inset 0 1px 0 rgba(255,255,255,.9);
+  }
+
+  #surveyView .question-card h3 {
+    max-width: 1000px;
+  }
+
+  #surveyView .rating-btn,
+  #surveyView .option-btn,
+  #surveyView .priority-btn,
+  #surveyView .likert-option {
+    transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+
+  /* Admin and workflow workspaces */
+  #adminView.dashboard,
+  #workflowView.dashboard {
+    padding: clamp(28px, 3.2vw, 48px);
+    min-height: 78vh;
+    background:
+      radial-gradient(ellipse at 88% 3%, rgba(63, 196, 181, .17), transparent 31%),
+      radial-gradient(ellipse at 8% 88%, rgba(66, 132, 201, .13), transparent 34%),
+      linear-gradient(132deg, #10163f 0%, #1a2055 54%, #111943 100%);
+  }
+
+  #adminView .dash-top,
+  #workflowView .dash-top {
+    align-items: center;
+    gap: 28px;
+    padding: 26px 30px;
+    margin-bottom: 22px;
+    border: 1px solid rgba(121, 211, 204, .24);
+    border-radius: 24px;
+    background:
+      radial-gradient(ellipse at 100% 0%, rgba(69, 197, 177, .11), transparent 44%),
+      linear-gradient(125deg, rgba(255,255,255,.105), rgba(255,255,255,.035));
+    box-shadow: var(--v12-glass-shadow), inset 0 1px 0 rgba(255,255,255,.11);
+    backdrop-filter: blur(18px) saturate(1.15);
+    -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  }
+
+  #adminView .dash-top h1,
+  #workflowView .dash-top h1 {
+    font-size: clamp(28px, 2.3vw, 36px);
+    line-height: 1.12;
+    letter-spacing: -.035em;
+  }
+
+  #adminView .dash-actions,
+  #workflowView .dash-actions {
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  #adminView .dash-tabs,
+  #workflowView .dash-tabs {
+    width: fit-content;
+    max-width: 100%;
+    gap: 9px;
+    padding: 8px;
+    margin-bottom: 22px;
+    border: 1px solid rgba(126, 211, 205, .20);
+    border-radius: 17px;
+    background: rgba(255,255,255,.06);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.055);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  #adminView .dash-tab,
+  #workflowView .dash-tab {
+    min-height: 42px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    letter-spacing: .005em;
+  }
+
+  #dashboardContent .dash-panel.active {
+    display: block;
+  }
+
+  #dashboardContent .dash-panel.active[data-dash-panel="overview"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  #dashboardContent .dash-panel.active[data-dash-panel="overview"] > .dash-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+    gap: 18px;
+    margin: 0;
+  }
+
+  #dashboardContent .dash-panel.active[data-dash-panel="overview"] > .dash-card {
+    margin: 0;
+  }
+
+  #dashboardContent .dash-panel.active[data-dash-panel="analysis"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  #dashboardContent .dash-panel.active[data-dash-panel="analysis"] > .dash-card,
+  #dashboardContent .dash-panel.active[data-dash-panel="customers"] > .dash-card,
+  #dashboardContent .dash-panel.active[data-dash-panel="issues"] > .dash-card {
+    margin: 0 !important;
+  }
+
+  #dashboardContent .dash-panel.active[data-dash-panel="analysis"] > .dash-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px;
+    margin: 0 !important;
+  }
+
+  #dashboardContent .dash-panel.active[data-dash-panel="issues"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  #dashboardContent .dash-panel.active[data-dash-panel="historical"],
+  #dashboardContent .dash-panel.active[data-dash-panel="comparison"] {
+    display: block;
+  }
+
+  #dashboardContent .dash-panel.active[data-dash-panel="historical"] > *,
+  #dashboardContent .dash-panel.active[data-dash-panel="comparison"] > * {
+    margin-bottom: 18px;
+  }
+
+  #adminView .kpi-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 13px;
+    margin-bottom: 0;
+  }
+
+  #adminView .kpi-grid > *,
+  #adminView .kpi,
+  #adminView .kpi-card,
+  #adminView .kpi-item,
+  #adminView .metric-card {
+    min-width: 0;
+    padding: 19px 17px;
+    border: 1px solid rgba(111, 208, 197, .20);
+    border-radius: 19px;
+    background:
+      radial-gradient(ellipse at 100% 0%, rgba(76, 200, 199, .10), transparent 52%),
+      linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.045));
+    box-shadow: 0 14px 36px rgba(0,0,0,.14), inset 0 1px 0 rgba(255,255,255,.10);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  #adminView .kpi span,
+  #adminView .kpi-grid > * span {
+    color: #c8d7ea;
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  #adminView .kpi strong,
+  #adminView .kpi-grid > * strong {
+    color: #fff;
+    font-size: clamp(23px, 2vw, 30px);
+    letter-spacing: -.025em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #adminView .dash-card,
+  #workflowView #wfPanel .wf-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border: 1px solid var(--v12-glass-border);
+    border-radius: 21px;
+    background:
+      radial-gradient(ellipse at 100% 0%, rgba(72, 199, 193, .075), transparent 46%),
+      linear-gradient(145deg, rgba(255,255,255,.105), rgba(255,255,255,.045));
+    box-shadow: 0 16px 40px rgba(0,0,0,.14), inset 0 1px 0 rgba(255,255,255,.08);
+    backdrop-filter: blur(16px) saturate(1.12);
+    -webkit-backdrop-filter: blur(16px) saturate(1.12);
+  }
+
+  #adminView .dash-card {
+    padding: 23px 24px;
+  }
+
+  #adminView .dash-card h3,
+  #workflowView #wfPanel .wf-card h3,
+  #workflowView #wfPanel .wf-card h4 {
+    letter-spacing: -.012em;
+  }
+
+  #adminView .bar-list {
+    gap: 15px;
+  }
+
+  #adminView .bar-row {
+    grid-template-columns: minmax(145px, 1fr) minmax(120px, 1.7fr) 66px;
+    gap: 13px;
+    min-height: 20px;
+  }
+
+  #adminView .bar-track {
+    height: 10px;
+    background: rgba(226, 237, 247, .13);
+    box-shadow: inset 0 1px 2px rgba(0,0,0,.15);
+  }
+
+  #adminView .bar-fill {
+    box-shadow: 0 0 14px rgba(69, 191, 166, .25);
+  }
+
+  #adminView .feedback-item {
+    border: 1px solid rgba(147, 190, 216, .16);
+    border-radius: 14px;
+    background: rgba(255,255,255,.055);
+  }
+
+  #adminView .feedback-item p {
+    color: #d8e4f2;
+  }
+
+  #adminView .customer-search {
+    border-color: rgba(164, 197, 221, .25);
+    background: rgba(7, 15, 48, .42);
+    color: #f2f6ff;
+  }
+
+  #adminView .customer-search::placeholder {
+    color: #aabbd1;
+  }
+
+  #adminView .table-wrap,
+  #workflowView #wfPanel .wf-table-wrap {
+    border: 1px solid rgba(170, 204, 222, .19);
+    border-radius: 16px;
+    box-shadow: 0 10px 26px rgba(0,0,0,.10);
+  }
+
+  #adminView .data-table th,
+  #workflowView #wfPanel .wf-table th {
+    padding: 13px 14px;
+    background: rgba(66, 190, 174, .16);
+    color: #c7f1e8;
+    letter-spacing: .015em;
+  }
+
+  #adminView .data-table td,
+  #workflowView #wfPanel .wf-table td {
+    padding: 13px 14px;
+    line-height: 1.5;
+  }
+
+  #workflowView #wfPanel .wf-grid {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+
+  #workflowView #wfPanel .wf-card {
+    padding: 20px;
+    margin: 0 0 14px;
+  }
+
+  #workflowView #wfPanel .wf-kpi {
+    min-height: 150px;
+    padding: 22px;
+    text-align: left;
+  }
+
+  #workflowView #wfPanel .wf-kpi strong {
+    color: #fff;
+    font-size: clamp(30px, 2.8vw, 40px);
+    font-variant-numeric: tabular-nums;
+  }
+
+  #workflowView #wfPanel .wf-kpi span {
+    color: #c8d7ea;
+  }
+
+  #workflowView #wfPanel .wf-detail {
+    border: 1px solid rgba(130, 190, 218, .16);
+  }
+
+  #workflowView #wfPanel .wf-action-row .btn {
+    min-height: 42px;
+  }
+
+  #workflowView #wfPanel .wf-table {
+    min-width: 760px;
+  }
+}
+
+
+/* ---------- v12.1 contrast and dashboard panel visibility correction ---------- */
+@media (min-width: 701px) {
+  #adminView.dashboard,
+  #workflowView.dashboard {
+    color: #eaf1fb;
+  }
+
+  #adminView .dash-top h1,
+  #workflowView .dash-top h1 {
+    color: #ffffff;
+  }
+
+  #adminView .dash-top .section-kicker,
+  #workflowView .dash-top .section-kicker {
+    color: #8fe0d3;
+  }
+
+  #adminView .dash-tabs .dash-tab:not(.active),
+  #workflowView .dash-tabs .dash-tab:not(.active) {
+    color: #d4e1f1;
+  }
+
+  #adminView .dash-card,
+  #workflowView #wfPanel .wf-card {
+    color: #e6edf8;
+  }
+
+  #adminView .dash-card h3,
+  #workflowView #wfPanel .wf-card h3,
+  #workflowView #wfPanel .wf-card h4 {
+    color: #ffffff;
+  }
+
+  #adminView .dash-card .sub,
+  #adminView .dash-card .bar-label,
+  #adminView .dash-card .bar-value,
+  #workflowView #wfPanel .wf-card .sub,
+  #workflowView #wfPanel .wf-card .wf-muted,
+  #workflowView #wfPanel .wf-card label,
+  #workflowView #wfPanel .wf-card p {
+    color: #c3d2e5;
+  }
+
+  #adminView .dash-card .feedback-item {
+    color: #e8f0fa;
+  }
+
+  #adminView .dash-card .feedback-item p {
+    color: #d8e5f3;
+  }
+
+  /* Tables remain light surfaces, so retain dark readable table text. */
+  #adminView .table-wrap,
+  #workflowView #wfPanel .wf-table-wrap {
+    background: #ffffff;
+  }
+
+  #adminView .data-table,
+  #workflowView #wfPanel .wf-table {
+    color: #26354d;
+    background: #ffffff;
+  }
+
+  #adminView .data-table th,
+  #workflowView #wfPanel .wf-table th {
+    color: #174b55;
+    background: #e1f3ef;
+  }
+
+  #adminView .data-table td,
+  #workflowView #wfPanel .wf-table td {
+    color: #26354d;
+    background: #ffffff;
+  }
+
+  #adminView .data-table tr:nth-child(even) td,
+  #workflowView #wfPanel .wf-table tr:nth-child(even) td {
+    background: #f7fafc;
+  }
+
+  #adminView .dash-card input,
+  #adminView .dash-card select,
+  #adminView .dash-card textarea,
+  #workflowView #wfPanel .wf-card input:not([type="checkbox"]),
+  #workflowView #wfPanel .wf-card select,
+  #workflowView #wfPanel .wf-card textarea {
+    color: #26354d;
+    background-color: #ffffff;
+  }
+}
+
+/* ---------- Mid-size screens: avoid cramped KPI and toolbar layouts ---------- */
+@media (min-width: 701px) and (max-width: 1120px) {
+  #adminView .kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #adminView .dash-top {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  #adminView .dash-actions,
+  #workflowView .dash-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  #adminView .dash-actions > * {
+    min-width: 0;
+  }
+
+  #dashboardContent .dash-panel.active[data-dash-panel="overview"] > .dash-grid,
+  #dashboardContent .dash-panel.active[data-dash-panel="analysis"] > .dash-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Mobile: preserve v11 layout; add only small polish ---------- */
+@media (max-width: 700px) {
+  #adminView .dash-card,
+  #workflowView #wfPanel .wf-card {
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .13), inset 0 1px 0 rgba(255,255,255,.07);
+  }
+
+  #adminView .dash-card h3,
+  #workflowView #wfPanel .wf-card h3 {
+    line-height: 1.35;
+  }
+
+  #adminView .kpi-grid > *,
+  #workflowView #wfPanel .wf-kpi {
+    border-radius: 16px;
+  }
+
+  #adminView .dash-tabs,
+  #workflowView .dash-tabs {
+    scroll-snap-type: x proximity;
+  }
+
+  #adminView .dash-tab,
+  #workflowView .dash-tab {
+    scroll-snap-align: start;
+  }
+}
+
+/* ---------- Motion: subtle depth only where a pointer is available ---------- */
+@media (hover: hover) and (pointer: fine) {
+  #adminView .dash-card,
+  #workflowView #wfPanel .wf-card,
+  #adminView .kpi-grid > *,
+  #workflowView #wfPanel .wf-kpi {
+    transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+  }
+
+  #adminView .dash-card:hover,
+  #workflowView #wfPanel .wf-card:hover,
+  #adminView .kpi-grid > *:hover,
+  #workflowView #wfPanel .wf-kpi:hover {
+    transform: translateY(-3px);
+    border-color: rgba(92, 218, 197, .38);
+    box-shadow: 0 22px 52px rgba(0, 0, 0, .20), inset 0 1px 0 rgba(255,255,255,.11);
+  }
+}
+
+/* ---------- Accessibility ---------- */
+@media (prefers-reduced-motion: reduce) {
+  #adminView .dash-card,
+  #workflowView #wfPanel .wf-card,
+  #adminView .kpi-grid > *,
+  #workflowView #wfPanel .wf-kpi {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* v12.2: final screen-only cascade; keep print reporting isolated. */
+@media screen {
+  #surveyView .hero {background: radial-gradient(ellipse at 90% 0%,rgba(72,199,193,.18),transparent 45%),linear-gradient(125deg,#151a4b,#20265f 65%,#111740);color:#fff;}
+  #surveyView .hero h1 {color:#fff;max-width:28ch;}
+  #surveyView .hero p {color:#e0e8f7;}
+  #surveyView .hero .eyebrow,#surveyView .hero .back-home {color:#91ead8;}
+  #homeView.home {background:linear-gradient(125deg,#151a4b,#20265f 65%,#111740);color:#fff;}
+  #homeView .home-intro h1,#homeView .choice-card h2 {color:#fff;}
+  #homeView .home-intro p,#homeView .choice-card p {color:#e0e8f7;}
+  #dashboardContent .dash-panel:not(.active) {display:none;}
+  #adminView.dashboard,#workflowView.dashboard {color:#eaf1fb;}
+  .dashboard .dash-top h1,.dashboard .dash-card h3,#wfPanel h3,#wfPanel h4 {color:#fff;}
+  .dashboard .dash-card .sub,.dashboard .wf-muted,#wfUserInfo {color:#c3d2e5;}
+  .dashboard .table-wrap,.dashboard .wf-table-wrap {background:#fff;max-width:100%;overflow-x:auto;}
+  #adminView .data-table,#workflowView .wf-table {background:#fff;color:#26354d;}
+  #adminView .data-table th,#workflowView .wf-table th {background:#e1f3ef;color:#174b55;}
+  #adminView .data-table td,#workflowView .wf-table td {background:#fff;color:#26354d;border-color:#dce5ee;}
+  .dashboard .wf-table a,.dashboard .data-table a {color:#19576a;}
+  #workflowView .wf-detail {color:#e5edf8;background:#131d46;}
+  #workflowView .wf-toolbar label {color:#dce7f5;}
+  #wfPanel .wf-toolbar input,#wfPanel .wf-toolbar select {background:#fff;color:#26354d;}
+  #wfPanel .wf-toolbar input::placeholder {color:#65748b;}
+  #wfAlerts:not(.hidden) {color:#26354d;}
+  .dashboard .badge.healthy {background:#e9f6ed;color:#285d38;}
+  .dashboard .badge.watch {background:#fff3d8;color:#75500c;}
+  .dashboard .badge.risk {background:#fde8e8;color:#862f35;}
+  .dashboard .badge.neutral {background:#edf3f6;color:#425c6a;}
+  #surveyView input::placeholder,#surveyView textarea::placeholder {color:#65748b;opacity:1;}
+}
+@media screen and (max-width: 700px) {
+  #surveyView .hero-copy {padding:15px 18px 20px;}
+  #surveyView .hero h1 {font-size:clamp(21px,5.8vw,26px);line-height:1.24;margin:7px 0 9px;max-width:none;text-wrap:initial;}
+  #surveyView .hero p {font-size:13px;line-height:1.5;}
+  #surveyView .hero .back-home {margin-bottom:9px;}
+  #surveyView .hero .values {display:none;}
+  #surveyView .progress-copy {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);border:0;}
+  #surveyView .survey-progress-sticky {position:sticky;top:0;}
+  #surveyView .respondent-fields {padding:12px;}
+  #surveyView #mobileActions.mobile-actions:not(.hidden) {padding:7px 12px calc(7px + env(safe-area-inset-bottom,0px));}
+  #surveyView #mobileActions button {height:44px;min-height:44px;}
+  #surveyView .survey-shell {padding-bottom:calc(95px + env(safe-area-inset-bottom,0px));}
+  #workflowView .dash-actions {width:100%;display:flex;flex-wrap:wrap;}
+  #workflowView .dash-actions button {flex:1 1 120px;min-width:0;}
+  #workflowView .dash-tabs {flex-wrap:nowrap;overflow-x:auto;max-width:100%;}
+  #workflowView .wf-grid {grid-template-columns:minmax(0,1fr);}
+  #workflowView .wf-card {min-width:0;overflow-wrap:anywhere;}
+  #workflowView .wf-toolbar {display:flex;flex-wrap:wrap;gap:9px;}
+  #workflowView .wf-toolbar>* {min-width:0;max-width:100%;}
+  #workflowView .wf-table-wrap {max-width:100%;overflow-x:auto;}
+}
+@media screen and (min-width:701px) and (max-width:900px) {
+  #surveyView .hero {grid-template-columns:minmax(0,1fr);min-height:0;}
+  #surveyView .hero-copy {padding:32px;}
+  #surveyView .hero-image-wrap {min-height:230px;}
+}

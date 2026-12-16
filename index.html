@@ -414,7 +414,7 @@ footer{background:#111840;color:#c8d5e9;border-top:1px solid rgba(92,206,190,.2)
 
 </style>
   <link rel="stylesheet" href="mobile-ux-v11.css?v=11.0.0">
-  <link rel="stylesheet" href="experience-ux-v12.css?v=12.0.0">
+  <link rel="stylesheet" href="experience-ux-v12.css?v=12.2.0">
 </head>
 <body>
   <main class="page-shell">
@@ -745,7 +745,7 @@ footer{background:#111840;color:#c8d5e9;border-top:1px solid rgba(92,206,190,.2)
       const vi=state.lang==="vi";
       $("#respondentNameLabel").textContent=vi?"Tên người khảo sát *":"Respondent name *";
       $("#respondentEmailLabel").textContent=vi?"Email *":"Email *";
-      $("#respondentName").placeholder=vi?"Nhập họ và tên người thực hiện khảo sát":"Enter the respondent's full name";
+      $("#respondentName").placeholder=vi?"Nhập tên của Anh/Chị":"Enter your name";
       $("#respondentEmail").placeholder=vi?"Nhập địa chỉ email":"Enter email address";
       $("#respondentPrivacyNote").textContent=vi
         ?"Thông tin này được lưu cùng phản hồi và chỉ Super Admin có quyền xem trong hồ sơ chi tiết."
@@ -968,7 +968,7 @@ footer{background:#111840;color:#c8d5e9;border-top:1px solid rgba(92,206,190,.2)
         const respondentEmail=$("#respondentEmail").value.trim();
         if(!respondentName){
           $("#respondentName").focus();
-          return fail(vi?"Vui lòng nhập họ và tên người thực hiện khảo sát.":"Please enter the respondent's full name.");
+          return fail(vi?"Vui lòng nhập tên người khảo sát.":"Please enter the respondent's full name.");
         }
         if(respondentName.length>120){
           $("#respondentName").focus();
