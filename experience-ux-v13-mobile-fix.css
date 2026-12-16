@@ -1,0 +1,60 @@
+/*
+ * THT Customer Survey 2.0 — Mobile Hero Contrast Fix v13
+ * Additive patch only. Does not change survey data, scoring, API, authentication or permissions.
+ * Load AFTER experience-ux-v12.css.
+ */
+
+@media (max-width: 700px) {
+  #surveyView .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: #f7fbff !important;
+    background:
+      radial-gradient(ellipse at 92% 0%, rgba(76, 200, 199, .22), transparent 46%),
+      radial-gradient(ellipse at 8% 100%, rgba(67, 190, 167, .14), transparent 42%),
+      linear-gradient(125deg, #11163f 0%, #1b235c 58%, #10213e 100%) !important;
+    border-bottom: 1px solid rgba(92, 206, 190, .20);
+  }
+
+  #surveyView .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: .42;
+    background:
+      repeating-linear-gradient(118deg, transparent 0 23px, rgba(76, 200, 199, .075) 24px 25px);
+    -webkit-mask-image: linear-gradient(110deg, transparent 5%, #000 78%);
+    mask-image: linear-gradient(110deg, transparent 5%, #000 78%);
+  }
+
+  #surveyView .hero-copy {
+    position: relative;
+    z-index: 1;
+    padding: 20px 20px 23px;
+  }
+
+  #surveyView .hero .eyebrow {
+    color: #75ddca !important;
+    font-weight: 700;
+  }
+
+  #surveyView .hero h1 {
+    color: #ffffff !important;
+    font-size: clamp(23px, 6.2vw, 29px);
+    line-height: 1.22;
+    text-shadow: 0 2px 18px rgba(4, 10, 38, .18);
+  }
+
+  #surveyView .hero p {
+    color: #d9e4f4 !important;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  #surveyView .hero .back-home {
+    color: #83e0d1 !important;
+  }
+}
