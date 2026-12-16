@@ -1,277 +1,652 @@
-/* THT Customer Survey v11 — mobile-first experience layer
-   Preserves the existing v10 layout, survey logic and admin workflow. */
-:root{
-  --tht-navy:#1b2058;
-  --tht-navy-deep:#111740;
-  --tht-cyan:#48c7c1;
-  --tht-teal:#45c4a6;
-  --tht-green:#64c68d;
-  --tht-glass:rgba(255,255,255,.78);
-  --tht-glass-border:rgba(170,205,222,.25);
-  --tht-shadow:0 16px 42px rgba(14,22,68,.13);
+/*
+ * THT Customer Survey 2.0 — Mobile UX v11
+ * Presentation-only layer. Does not change survey data, scoring, API calls or permissions.
+ */
+:root {
+  --v11-navy: #171d52;
+  --v11-navy-deep: #10163f;
+  --v11-cyan: #4bc8c7;
+  --v11-teal: #43bea7;
+  --v11-emerald: #65c990;
+  --v11-ink: #172344;
+  --v11-muted: #718098;
+  --v11-line: rgba(122, 153, 183, .22);
+  --v11-glass: rgba(255, 255, 255, .78);
+  --v11-shadow: 0 18px 48px rgba(18, 29, 78, .10);
 }
 
-html{scroll-padding-top:16px}
-body{min-height:100%;-webkit-tap-highlight-color:transparent}
-button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
-button{touch-action:manipulation}
-.page-shell{isolation:isolate}
-.brand-logo{flex-shrink:0}
-.btn:focus-visible,.text-btn:focus-visible,
-.lang-btn:focus-visible,.dash-tab:focus-visible,
-.likert-option:focus-visible,.option-btn:focus-visible,
-.priority-btn:focus-visible,.mobile-actions button:focus-visible{
-  outline:3px solid rgba(72,199,193,.75);
-  outline-offset:3px;
+html {
+  scroll-padding-top: 18px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
-/* Subtle depth, not decorative overload */
-.choice-card,.card,.question-card,.dash-card,.wf-card,
-.kpi,.kpi-card,.kpi-item,.metric-card{
-  box-shadow:0 12px 32px rgba(18,28,78,.07),inset 0 1px 0 rgba(255,255,255,.42);
-}
-.choice-card{position:relative;overflow:hidden}
-.choice-card:after{
-  content:"";position:absolute;inset:auto -15% -70% 35%;height:180px;
-  pointer-events:none;border-radius:50%;
-  background:radial-gradient(ellipse,rgba(72,199,193,.17),transparent 68%);
-}
-.choice-card>*{position:relative;z-index:1}
-.dash-card,.wf-card,.kpi,.kpi-card,.kpi-item,.metric-card{
-  border-color:rgba(130,204,211,.20);
-}
-.likert-option,.option-btn,.priority-btn,.btn,.dash-tab{
-  transition:transform .16s ease,border-color .16s ease,
-             box-shadow .16s ease,background-color .16s ease;
-}
-.likert-option:active,.option-btn:active,.priority-btn:active,
-.btn:active,.mobile-actions button:active{transform:scale(.985)}
-.progress-bar{will-change:width}
-
-/* The hero image is intentionally not loaded on small screens.
-   The mobile hero uses the same navy/teal digital-line identity instead. */
-@media(max-width:700px){
-  .page-shell{
-    margin:0;border:0;border-radius:0;box-shadow:none;
-    max-width:none;min-height:100svh;
-  }
-  .topbar{
-    min-height:68px;padding:10px 14px;gap:10px;
-    border-radius:0;
-  }
-  .brand{gap:10px;min-width:0;flex:1}
-  .brand-logo{width:44px;height:44px;border-radius:10px;padding:2px}
-  .brand strong{
-    display:block;font-size:11px;line-height:1.25;
-    max-width:42vw;overflow-wrap:anywhere;
-  }
-  .brand span{font-size:10px;line-height:1.25}
-  .topbar>div:last-child{gap:7px!important}
-  .lang-switch{flex-shrink:0;padding:2px}
-  .lang-btn{padding:7px 9px;font-size:11px}
-  .topbar .btn{min-height:38px;padding:0 10px;font-size:11px}
-
-  #homeView.home{
-    min-height:calc(100svh - 68px);
-    padding:34px 18px 28px;
-    display:flex;flex-direction:column;justify-content:center;
-  }
-  .home-intro{margin-bottom:22px}
-  .home .eyebrow{font-size:10px}
-  .home h1{font-size:clamp(30px,8vw,38px);line-height:1.08}
-  .home-intro p{font-size:13px;line-height:1.55}
-  .choice-grid{grid-template-columns:1fr;gap:12px}
-  .choice-card{min-height:0;padding:19px 18px;border-radius:19px;gap:12px}
-  .choice-card h2{font-size:22px;margin:6px 0}
-  .choice-card p{font-size:13px;line-height:1.5}
-  .choice-actions{margin-top:14px}
-  .choice-card .btn{width:100%;min-height:48px}
-
-  #surveyView .hero{
-    display:block;min-height:0;position:relative;isolation:isolate;
-    overflow:hidden;
-    background:
-      radial-gradient(ellipse at 82% 8%,rgba(72,199,193,.23),transparent 38%),
-      radial-gradient(ellipse at 8% 100%,rgba(69,196,166,.13),transparent 42%),
-      linear-gradient(125deg,#151a4b 0%,#20265f 57%,#10183f 100%);
-  }
-  #surveyView .hero:before{
-    content:"";position:absolute;inset:-25%;z-index:-1;pointer-events:none;
-    opacity:.43;transform:rotate(-8deg);
-    background:
-      repeating-linear-gradient(116deg,transparent 0 13px,rgba(65,205,190,.25) 14px,transparent 15px 24px),
-      repeating-linear-gradient(18deg,transparent 0 21px,rgba(70,143,199,.17) 22px,transparent 23px 34px);
-    mask-image:radial-gradient(ellipse at 65% 45%,#000 0%,rgba(0,0,0,.65) 40%,transparent 76%);
-  }
-  #surveyView .hero:after{
-    content:"";position:absolute;right:-42px;bottom:-86px;width:210px;height:210px;
-    border:1px solid rgba(90,220,200,.22);border-radius:50%;
-    box-shadow:0 0 0 18px rgba(90,220,200,.035),0 0 0 38px rgba(90,220,200,.025);
-    pointer-events:none;
-  }
-  #surveyView .hero-copy{padding:19px 18px 22px;position:relative;z-index:1}
-  #surveyView .hero-image-wrap{display:none}
-  #surveyView .back-home{margin-bottom:12px;font-size:12px;align-self:flex-start}
-  #surveyView .hero .eyebrow{font-size:10px;letter-spacing:.07em}
-  #surveyView .hero h1{
-    font-size:clamp(25px,7vw,32px);line-height:1.16;
-    margin:8px 0 9px;max-width:21ch;
-  }
-  #surveyView .hero p{font-size:13px;line-height:1.55;max-width:58ch}
-  #surveyView .hero .values{display:flex;flex-wrap:wrap;gap:7px;margin-top:15px}
-  #surveyView .hero .values span{
-    display:inline-flex;padding:7px 9px;font-size:9px;letter-spacing:.06em;
-    border-radius:999px;background:rgba(255,255,255,.09);
-    border-color:rgba(87,214,195,.24);
-  }
-
-  #surveyView .survey-shell{
-    padding:0 12px calc(122px + env(safe-area-inset-bottom));
-  }
-  #surveyView .survey-progress-sticky{
-    position:sticky;top:0;z-index:40;
-    margin:0 -12px 14px;padding:12px 14px 11px;
-    border:0;border-bottom:1px solid rgba(204,218,235,.75);
-    border-radius:0 0 17px 17px;
-    background:rgba(249,251,255,.92);
-    box-shadow:0 9px 25px rgba(20,30,82,.08);
-    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  }
-  #surveyView .survey-head{align-items:center;gap:8px}
-  #surveyView .survey-head h2{font-size:17px;line-height:1.25;margin:4px 0 0}
-  #surveyView .section-kicker{font-size:10px}
-  #surveyView .progress-copy{font-size:12px;font-weight:800;white-space:nowrap}
-  #surveyView .progress-track{height:6px;margin:9px 0 0}
-  #surveyView .step{scroll-margin-top:108px}
-  #surveyView .card,#surveyView .question-card{
-    padding:16px 14px;border-radius:17px;margin-bottom:12px;
-  }
-  #surveyView .question-card h3,#surveyView .card h3{
-    font-size:15px;line-height:1.48;margin:8px 0 13px;
-  }
-  #surveyView .question-meta{font-size:10px}
-  #surveyView .respondent-fields{
-    grid-template-columns:1fr;padding:14px;margin:17px 0;
-    gap:13px;border-radius:15px;
-  }
-  #surveyView .respondent-privacy{grid-column:auto;font-size:11px}
-  #surveyView #companySearch,
-  #surveyView .respondent-fields input,
-  #surveyView #finalComment{
-    width:100%;min-height:50px;font-size:16px;
-  }
-  #surveyView .field-block{margin-top:17px}
-  #surveyView .respondent-fields .field-block{margin:0}
-  #surveyView .option-grid,#surveyView .priority-grid{grid-template-columns:1fr;gap:9px}
-  #surveyView .option-btn,#surveyView .priority-btn{
-    min-height:50px;padding:12px 13px;border-radius:14px;font-size:13px;
-  }
-  #surveyView .likert-list{gap:9px}
-  #surveyView .likert-option{
-    min-height:68px;padding:12px 11px;gap:10px;border-radius:15px;
-    box-shadow:0 5px 16px rgba(24,37,77,.055);
-  }
-  #surveyView .likert-num{
-    flex:0 0 40px;width:40px;height:40px;border-radius:12px;font-size:17px;
-  }
-  #surveyView .likert-copy strong{font-size:13px;line-height:1.35}
-  #surveyView .likert-copy small{font-size:11px;line-height:1.42}
-  #surveyView .likert-check{flex:0 0 18px}
-  #surveyView .required-followup.visible{padding:12px;border-radius:13px}
-  #surveyView .followup-options{gap:6px}
-  #surveyView .followup-mode{min-height:42px;padding:9px 10px}
-  #surveyView .nav-row{gap:9px;margin-top:15px}
-  #surveyView .nav-row .btn{min-height:48px;flex:1;padding:0 12px}
-  #surveyView .status-box{font-size:12px;line-height:1.5}
-  #surveyView .thank-you{padding:30px 18px;border-radius:18px}
-  #surveyView .thank-you h2{font-size:23px;line-height:1.25}
-
-  #surveyView .mobile-actions{
-    position:fixed;left:0;right:0;bottom:0;z-index:1000;
-    width:100%;max-width:1440px;margin:0 auto;
-    display:flex;gap:10px;
-    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
-    border:1px solid rgba(173,202,221,.34);border-bottom:0;
-    border-radius:18px 18px 0 0;
-    background:rgba(247,250,255,.91);
-    box-shadow:0 -12px 34px rgba(17,25,71,.12);
-    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  }
-  #surveyView .mobile-actions button{
-    flex:1;min-height:50px;border-radius:14px;font-size:13px;font-weight:800;
-  }
-  #surveyView .mobile-actions .mobile-prev{
-    color:#29365e;background:rgba(255,255,255,.9);
-    border:1px solid #d7e1ef;
-  }
-  #surveyView .mobile-actions .mobile-next{
-    color:#fff;background:linear-gradient(110deg,#20265f,#277f8e);
-    border:1px solid rgba(77,194,177,.35);
-    box-shadow:0 7px 20px rgba(36,105,126,.18);
-  }
-
-  #adminView.dashboard,#workflowView.dashboard{padding:12px 10px 28px}
-  .dashboard .dash-top{
-    padding:16px 13px;margin-bottom:13px;border-radius:17px;gap:12px;
-  }
-  .dashboard .dash-top h1{font-size:23px;line-height:1.2}
-  .dashboard .dash-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
-  .dashboard .dash-actions>*{width:100%;min-width:0;max-width:100%}
-  .dashboard .dash-actions .scoring-select{grid-column:1/-1}
-  .dashboard .dash-actions select{font-size:12px}
-  .dashboard .dash-actions .btn{min-height:44px;padding:0 9px;font-size:11px}
-  .dashboard .dash-tabs{
-    display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;
-    gap:6px;padding:6px;margin:0 -1px 14px;
-    scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
-    scrollbar-width:thin;
-  }
-  .dashboard .dash-tab{flex:0 0 auto;min-height:42px;padding:9px 12px;font-size:12px;scroll-snap-align:start}
-  .dashboard .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-  .dashboard .kpi{padding:13px;border-radius:15px;min-width:0}
-  .dashboard .kpi span{font-size:10px;min-height:26px}
-  .dashboard .kpi strong{font-size:22px;overflow-wrap:anywhere}
-  .dashboard .dash-grid{grid-template-columns:1fr!important;gap:11px}
-  .dashboard .dash-card,.dashboard .wf-card{padding:14px;border-radius:16px;min-width:0}
-  .dashboard .bar-row{grid-template-columns:minmax(0,1fr) 1.15fr 44px;gap:7px;font-size:11px}
-  .dashboard .bar-label{white-space:normal;overflow-wrap:anywhere}
-  .dashboard .table-wrap,.dashboard .wf-table-wrap{
-    max-width:100%;overflow-x:auto;overflow-y:hidden;
-    -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
-  }
-  .dashboard .data-table,.dashboard .wf-table{min-width:640px}
-  .dashboard .wf-grid{grid-template-columns:1fr}
-  .dashboard .wf-action-row{display:grid;grid-template-columns:1fr}
-  .dashboard .wf-action-row .btn{width:100%;min-height:46px}
-  .dashboard input:not([type=checkbox]),.dashboard select,.dashboard textarea{font-size:16px;max-width:100%}
-  footer{padding:17px 18px;gap:10px}
+body {
+  overflow-x: clip;
 }
 
-@media(max-width:380px){
-  .topbar{padding-left:11px;padding-right:11px}
-  .brand strong{font-size:10px}
-  .lang-btn{padding:6px 7px}
-  #surveyView .hero h1{font-size:24px}
-  #surveyView .likert-option{gap:8px;padding:10px}
-  #surveyView .likert-copy strong{font-size:12px}
-  .dashboard .dash-actions{grid-template-columns:1fr}
-  .dashboard .dash-actions .scoring-select{grid-column:auto}
-  .dashboard .kpi strong{font-size:20px}
+button,
+input,
+select,
+textarea {
+  font: inherit;
 }
 
-@media(min-width:701px){
-  #surveyView .mobile-actions{display:none!important}
+button,
+a,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
 }
 
-@media(prefers-reduced-motion:no-preference){
-  .choice-card:hover,.dash-card:hover,.wf-card:hover{
-    transform:translateY(-2px);
-    box-shadow:0 18px 40px rgba(18,28,78,.11),inset 0 1px 0 rgba(255,255,255,.5);
+:where(button, input, select, textarea, a, [tabindex]):focus-visible {
+  outline: 3px solid rgba(75, 200, 199, .58);
+  outline-offset: 3px;
+}
+
+/* Restrained depth on larger screens; no additional image or font requests. */
+.choice-card,
+.card,
+.question-card,
+.dash-card,
+.wf-dialog {
+  box-shadow: var(--v11-shadow);
+}
+
+.choice-card,
+.card,
+.question-card,
+.dash-card {
+  border-color: var(--v11-line);
+}
+
+@media (max-width: 700px) {
+  html,
+  body {
+    min-height: 100%;
+    overscroll-behavior-x: none;
   }
-  #surveyView .likert-option.selected{
-    box-shadow:0 0 0 2px rgba(69,191,166,.12),0 9px 22px rgba(31,71,104,.08);
+
+  .page-shell {
+    width: 100%;
+    max-width: none;
+    min-height: var(--v11-viewport-height, 100svh);
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .topbar {
+    min-height: 66px;
+    padding: 9px 13px;
+    gap: 10px;
+  }
+
+  .brand {
+    min-width: 0;
+    gap: 9px;
+  }
+
+  .brand-logo {
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+  }
+
+  .brand strong {
+    display: block;
+    max-width: 190px;
+    font-size: 11px;
+    line-height: 1.25;
+    letter-spacing: .01em;
+  }
+
+  .brand span {
+    display: block;
+    margin-top: 2px;
+    font-size: 9px;
+    line-height: 1.3;
+  }
+
+  #wfAdminEntry {
+    min-height: 42px;
+    padding: 8px 10px !important;
+    border-radius: 12px;
+    white-space: nowrap;
+  }
+
+  .lang-switch {
+    flex: 0 0 auto;
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .lang-btn {
+    min-width: 34px;
+    min-height: 34px;
+    padding: 5px 7px;
+  }
+
+  /* Home: clear hierarchy and a single comfortable action card. */
+  #homeView.home {
+    min-height: calc(var(--v11-viewport-height, 100svh) - 66px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 25px;
+    padding: clamp(30px, 7vh, 54px) 18px 34px;
+  }
+
+  #homeView .home-intro {
+    width: 100%;
+    max-width: 620px;
+    margin-inline: auto;
+  }
+
+  #homeView .home h1 {
+    max-width: 12ch;
+    margin: 10px 0 12px;
+    font-size: clamp(29px, 7.2vw, 37px);
+    line-height: 1.12;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+  }
+
+  #homeView .home-intro p {
+    max-width: 42ch;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  #homeView .choice-grid {
+    width: 100%;
+    max-width: 620px;
+    margin-inline: auto;
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px;
+  }
+
+  #homeView .choice-card {
+    min-height: 0;
+    padding: 21px 19px;
+    border: 1px solid rgba(255, 255, 255, .22);
+    border-radius: 21px;
+    background: linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.07));
+    box-shadow: 0 18px 40px rgba(4, 12, 48, .18), inset 0 1px 0 rgba(255,255,255,.16);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  #homeView .choice-card h2 {
+    font-size: 19px;
+    line-height: 1.25;
+  }
+
+  #homeView .choice-card p {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  #homeView .choice-actions {
+    margin-top: 17px;
+  }
+
+  #homeView .choice-actions .btn,
+  #homeView .admin-pin-wrap .btn {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 13px;
+  }
+
+  #homeView .admin-pin-wrap {
+    width: 100%;
+    gap: 9px;
+  }
+
+  #homeView .admin-pin-wrap input {
+    min-width: 0;
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  /* Survey introduction and progress stay compact while scrolling. */
+  #surveyView .hero {
+    min-height: 0;
+    border-radius: 0;
+  }
+
+  #surveyView .hero-copy {
+    padding: 23px 18px 25px;
+  }
+
+  #surveyView .hero h1 {
+    max-width: 19ch;
+    font-size: clamp(24px, 6.5vw, 31px);
+    line-height: 1.18;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+  }
+
+  #surveyView .hero p {
+    max-width: 54ch;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  #surveyView .survey-shell {
+    padding: 0 13px calc(104px + env(safe-area-inset-bottom, 0px));
+  }
+
+  #surveyView .survey-progress-sticky {
+    top: 0;
+    z-index: 30;
+    margin: 0 -13px 14px;
+    padding: 13px 15px 12px;
+    border: 0;
+    border-bottom: 1px solid rgba(122, 153, 183, .16);
+    border-radius: 0 0 17px 17px;
+    background: rgba(250, 252, 255, .92);
+    box-shadow: 0 9px 24px rgba(20, 35, 82, .07);
+    -webkit-backdrop-filter: blur(18px) saturate(1.25);
+    backdrop-filter: blur(18px) saturate(1.25);
+  }
+
+  #surveyView .survey-head {
+    align-items: center;
+    gap: 10px;
+  }
+
+  #surveyView .survey-head h2 {
+    margin-top: 3px;
+    font-size: 17px;
+    line-height: 1.25;
+  }
+
+  #surveyView .progress-copy {
+    flex: 0 0 auto;
+    padding: 6px 9px;
+    border: 1px solid rgba(75, 200, 199, .22);
+    border-radius: 999px;
+    background: rgba(75, 200, 199, .09);
+    color: var(--v11-navy);
+    font-size: 11px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #surveyView .progress-track {
+    height: 5px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #e7edf4;
+  }
+
+  #surveyView .progress-track > span,
+  #surveyView .progress-track > div {
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--v11-cyan), var(--v11-teal), var(--v11-emerald));
+  }
+
+  #surveyView .card,
+  #surveyView .question-card {
+    margin-bottom: 12px;
+    padding: 16px;
+    border: 1px solid rgba(133, 160, 187, .2);
+    border-radius: 17px;
+    background: rgba(255, 255, 255, .94);
+    box-shadow: 0 9px 24px rgba(24, 42, 84, .055);
+  }
+
+  #surveyView .question-card h3,
+  #surveyView .card h3 {
+    font-size: 15px;
+    line-height: 1.48;
+    text-wrap: pretty;
+  }
+
+  #surveyView .rating-grid {
+    gap: 6px;
+  }
+
+  #surveyView .rating-btn {
+    min-width: 0;
+    min-height: 56px;
+    padding: 6px 2px;
+    border-radius: 12px;
+    touch-action: manipulation;
+  }
+
+  #surveyView .rating-btn strong {
+    font-size: 19px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #surveyView .option-grid,
+  #surveyView .priority-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  #surveyView .option-btn,
+  #surveyView .priority-btn {
+    min-width: 0;
+    min-height: 49px;
+    padding: 10px 9px;
+    border-radius: 12px;
+    font-size: 12px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+    touch-action: manipulation;
+  }
+
+  #surveyView .likert-list {
+    gap: 8px;
+  }
+
+  #surveyView .likert-option {
+    min-height: 62px;
+    padding: 10px 11px;
+    border-radius: 13px;
+    touch-action: manipulation;
+  }
+
+  #surveyView input:not([type="checkbox"]):not([type="radio"]),
+  #surveyView select,
+  #surveyView textarea {
+    max-width: 100%;
+    min-height: 48px;
+    font-size: 16px;
+  }
+
+  #surveyView textarea {
+    min-height: 112px;
+  }
+
+  #surveyView #companySearch {
+    min-height: 52px;
+    font-size: 16px;
+  }
+
+  #surveyView .search-results {
+    max-height: min(48vh, 340px);
+    border-radius: 0 0 14px 14px;
+    overscroll-behavior: contain;
+  }
+
+  #surveyView .search-item {
+    min-height: 49px;
+    padding: 13px 14px;
+    line-height: 1.4;
+  }
+
+  #surveyView .draft-notice {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 13px;
+    line-height: 1.45;
+  }
+
+  #surveyView .nav-row {
+    display: none;
+  }
+
+  #surveyView #mobileActions.mobile-actions:not(.hidden) {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 13px calc(10px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid rgba(130, 157, 184, .2);
+    background: rgba(250, 252, 255, .93);
+    box-shadow: 0 -12px 32px rgba(17, 30, 76, .11);
+    -webkit-backdrop-filter: blur(18px) saturate(1.25);
+    backdrop-filter: blur(18px) saturate(1.25);
+  }
+
+  #surveyView #mobileActions button {
+    min-height: 49px;
+    border-radius: 13px;
+    font-size: 13px;
+    font-weight: 800;
+    touch-action: manipulation;
+  }
+
+  #surveyView #mobileActions .mobile-prev {
+    flex: 0 0 34%;
+  }
+
+  #surveyView #mobileActions .mobile-next {
+    flex: 1 1 auto;
+    background: linear-gradient(110deg, var(--v11-navy), #27316f);
+    box-shadow: 0 7px 18px rgba(23, 29, 82, .18);
+  }
+
+  #surveyView #mobileActions button:disabled {
+    opacity: .58;
+    box-shadow: none;
+  }
+
+  #surveyView .thank-you {
+    margin: 18px 0 24px;
+    padding: 30px 18px;
+    border-radius: 20px;
+  }
+
+  /* Admin: retain data tables, make the dashboard navigable on narrow screens. */
+  #adminView.dashboard {
+    min-height: 60vh;
+    padding: 12px 10px 28px;
+  }
+
+  #adminView .dash-top {
+    gap: 15px;
+    padding: 18px 15px;
+    border-radius: 18px;
+  }
+
+  #adminView .dash-top h1 {
+    font-size: 24px;
+    line-height: 1.18;
+  }
+
+  #adminView .dash-actions {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  #adminView .dash-actions > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #adminView .dash-actions .btn,
+  #adminView .dash-actions select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding-inline: 9px;
+    font-size: 11px;
+  }
+
+  #adminView .dash-actions .scoring-select {
+    grid-column: 1 / -1;
+  }
+
+  #adminView .dash-actions .scoring-select select {
+    min-width: 0;
+  }
+
+  #adminView .dash-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 7px;
+    margin: 0 -10px 14px;
+    padding: 4px 10px 10px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #adminView .dash-tab {
+    flex: 0 0 auto;
+    min-height: 42px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  #adminView .dash-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px;
+  }
+
+  #adminView .dash-card {
+    min-width: 0;
+    padding: 15px;
+    border-radius: 17px;
+  }
+
+  #adminView .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  #adminView .kpi {
+    min-width: 0;
+    padding: 13px 11px;
+    border-radius: 14px;
+  }
+
+  #adminView .kpi span {
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  #adminView .kpi strong {
+    font-variant-numeric: tabular-nums;
+  }
+
+  #adminView .wf-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #adminView .wf-row {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  #adminView .wf-action-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  #adminView .wf-action-row .btn {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  #adminView .wf-table-wrap,
+  #adminView .table-wrap,
+  #adminView .wf-table-container {
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  #adminView table,
+  #wfPanel table {
+    min-width: 680px;
+  }
+
+  #wfPanel input:not([type="checkbox"]):not([type="file"]),
+  #wfPanel select,
+  #wfPanel textarea {
+    min-height: 46px;
+    font-size: 16px;
+  }
+
+  .wf-modal {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .wf-dialog {
+    width: 100%;
+    max-height: min(90vh, 760px);
+    padding: 21px 17px calc(18px + env(safe-area-inset-bottom, 0px));
+    border-radius: 22px 22px 0 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 }
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+
+@media (max-width: 374px) {
+  #homeView .home-intro p {
+    font-size: 13px;
+  }
+
+  #surveyView .option-grid,
+  #surveyView .priority-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #surveyView .rating-grid {
+    gap: 4px;
+  }
+
+  #surveyView .rating-btn {
+    min-height: 52px;
+  }
+
+  #adminView .dash-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #homeView .choice-card,
+  #surveyView .card,
+  #surveyView .question-card,
+  #adminView .dash-card {
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+
+  #homeView .choice-card:hover,
+  #surveyView .card:hover,
+  #surveyView .question-card:hover,
+  #adminView .dash-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 22px 48px rgba(18, 29, 78, .12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  #homeView .choice-card,
+  #surveyView .card,
+  #surveyView .question-card,
+  #adminView .dash-card {
+    transform: none !important;
+  }
 }

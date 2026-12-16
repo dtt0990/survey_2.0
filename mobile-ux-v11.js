@@ -1,50 +1,56 @@
-/* THT Customer Survey v11 — progressive enhancement only */
-(() => {
-  "use strict";
-  const root = document.documentElement;
-  root.classList.add("tht-survey-v11");
+/*
+ * THT Customer Survey 2.0 — Mobile UX v11 runtime
+ * Safe presentation/accessibility enhancements only.
+ * No API calls, analytics, cookies, localStorage or changes to survey data.
+ */
+(function () {
+  'use strict';
 
-  const theme = document.querySelector('meta[name="theme-color"]');
-  if (theme) theme.setAttribute("content", "#1b2058");
+  var root = document.documentElement;
+  var media = window.matchMedia ? window.matchMedia('(max-width: 700px)') : null;
+  var resizeFrame = 0;
 
-  // Keep keyboard focus visible and expose the active survey step to assistive technology.
-  const syncActiveStep = () => {
-    const steps = document.querySelectorAll("#surveyView .step");
-    steps.forEach((step) => {
-      if (step.classList.contains("active")) step.setAttribute("aria-current", "step");
-      else step.removeAttribute("aria-current");
+  function syncViewport() {
+    var viewport = window.visualViewport;
+    var height = viewport && viewport.height ? viewport.height : window.innerHeight;
+    if (height && Number.isFinite(height)) {
+      root.style.setProperty('--v11-viewport-height', Math.round(height) + 'px');
+    }
+    root.classList.toggle('v11-mobile', !!(media && media.matches));
+  }
+
+  function scheduleViewportSync() {
+    if (resizeFrame) window.cancelAnimationFrame(resizeFrame);
+    resizeFrame = window.requestAnimationFrame(function () {
+      resizeFrame = 0;
+      syncViewport();
     });
-  };
-
-  const survey = document.getElementById("surveyView");
-  if (survey && "MutationObserver" in window) {
-    const observer = new MutationObserver(syncActiveStep);
-    observer.observe(survey, { subtree: true, attributes: true, attributeFilter: ["class"] });
-    syncActiveStep();
   }
 
-  // Keep the fixed mobile navigation clear of the final content and system safe-area.
-  const updateActionHeight = () => {
-    const bar = document.getElementById("mobileActions");
-    if (!bar || !window.matchMedia("(max-width: 700px)").matches || bar.classList.contains("hidden")) {
-      root.style.removeProperty("--tht-mobile-action-height");
-      return;
+  function addLiveRegion(selector, politeness) {
+    var element = document.querySelector(selector);
+    if (element && !element.hasAttribute('aria-live')) {
+      element.setAttribute('aria-live', politeness || 'polite');
     }
-    root.style.setProperty("--tht-mobile-action-height", `${Math.ceil(bar.getBoundingClientRect().height)}px`);
-  };
-
-  const actionBar = document.getElementById("mobileActions");
-  if (actionBar) {
-    updateActionHeight();
-    if ("ResizeObserver" in window) new ResizeObserver(updateActionHeight).observe(actionBar);
-    if ("MutationObserver" in window) {
-      new MutationObserver(updateActionHeight).observe(actionBar, { attributes: true, attributeFilter: ["class"] });
-    }
-    window.addEventListener("resize", updateActionHeight, { passive: true });
   }
 
-  // Improve horizontal dashboard navigation on touch devices without changing its contents.
-  document.querySelectorAll(".dashboard .dash-tabs").forEach((tabs) => {
-    tabs.setAttribute("aria-label", tabs.getAttribute("aria-label") || "Dashboard sections");
-  });
+  syncViewport();
+  window.addEventListener('resize', scheduleViewportSync, { passive: true });
+  window.addEventListener('orientationchange', scheduleViewportSync, { passive: true });
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', scheduleViewportSync, { passive: true });
+  }
+
+  if (media && typeof media.addEventListener === 'function') {
+    media.addEventListener('change', scheduleViewportSync);
+  } else if (media && typeof media.addListener === 'function') {
+    media.addListener(scheduleViewportSync);
+  }
+
+  addLiveRegion('#progressCopy', 'polite');
+  addLiveRegion('#statusBox', 'assertive');
+  addLiveRegion('#adminLoginStatus', 'polite');
+  addLiveRegion('#wfLoginError', 'assertive');
+  addLiveRegion('#dashboardLoading', 'polite');
 })();
